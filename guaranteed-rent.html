@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  PEAKLINE ESTATES — GUARANTEED RENT                         ║
+  ║  File:     guaranteed-rent.html                             ║
+  ║  Version:  3.1                                              ║
+  ║  Updated:  2024                                             ║
+  ║                                                             ║
+  ║  Version History:                                           ║
+  ║  v1.0 — Page created; linked from main site                ║
+  ║  v2.0 — Nav link made top-level; CTA buttons updated       ║
+  ║  v2.1 — All dead links resolved                            ║
+  ║  v3.0 — Cloudflare script removed; email restored;         ║
+  ║          JS fixed; full page content restored              ║
+  ║  v3.1 — All links updated to index.html for GitHub Pages   ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guaranteed Rent Scheme | Peakline Estates – Luton & Milton Keynes</title>
+<meta name="description" content="Get guaranteed rent every month — whether your property is occupied or not. Peakline Estates' guaranteed rent scheme covers Luton, Milton Keynes and the surrounding areas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #132240;
+    --navy-light: #1e3560;
+    --gold: #c9a84c;
+    --gold-light: #e2c97e;
+    --gold-pale: #f5edda;
+    --cream: #faf8f3;
+    --white: #ffffff;
+    --gray-100: #f4f2ed;
+    --gray-200: #e8e4db;
+    --gray-400: #a09880;
+    --gray-600: #6b6358;
+    --gray-800: #3a342c;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Jost', 'Helvetica Neue', sans-serif;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --green-ok: #2a7a52;
+    --green-ok-pale: #e8f5ef;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--gray-800);
+    line-height: 1.7;
+    font-size: 15px;
+    font-weight: 300;
+  }
+
+  /* ─── TOPBAR ─── */
+  .topbar {
+    background: var(--navy);
+    color: var(--gray-400);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .topbar-inner {
+    max-width: 1280px; margin: 0 auto; padding: 0 32px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .topbar a { color: var(--gray-400); text-decoration: none; transition: var(--transition); }
+  .topbar a:hover { color: var(--gold-light); }
+  .topbar-links { display: flex; gap: 24px; }
+
+  /* ─── NAV ─── */
+  nav {
+    background: var(--navy);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 40px rgba(0,0,0,0.35);
+  }
+  .nav-inner {
+    max-width: 1280px; margin: 0 auto; padding: 0 32px;
+    display: flex; align-items: center; justify-content: space-between; height: 76px;
+  }
+  .logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .logo-mark {
+    width: 44px; height: 44px;
+    border: 1.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center; position: relative;
+  }
+  .logo-mark::before {
+    content: ''; position: absolute; inset: 3px;
+    border: 0.5px solid rgba(201,168,76,0.3);
+  }
+  .logo-diamond { width: 16px; height: 16px; background: var(--gold); transform: rotate(45deg); }
+  .logo-text { line-height: 1.15; }
+  .logo-name { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--white); letter-spacing: 0.03em; }
+  .logo-sub { font-size: 9px; letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase; }
+  .nav-links { display: flex; list-style: none; }
+  .nav-links li { position: relative; }
+  .nav-links a {
+    display: block; padding: 28px 18px;
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 400;
+    transition: var(--transition); position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: 18px; right: 18px;
+    height: 2px; background: var(--gold); transform: scaleX(0); transition: var(--transition);
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-links a.active { color: var(--gold); }
+  .nav-links a.active::after { transform: scaleX(1); }
+  .nav-cta {
+    background: var(--gold); color: var(--navy) !important;
+    padding: 10px 22px !important; font-weight: 500 !important;
+    letter-spacing: 0.1em !important; margin-left: 8px;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* ─── HERO ─── */
+  .gr-hero {
+    background: var(--navy);
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    position: relative;
+    overflow: hidden;
+    align-items: stretch;
+  }
+  .gr-hero-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .gr-hero-content {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 100px 80px 100px 80px;
+    position: relative; z-index: 2;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 8px 16px;
+    margin-bottom: 32px;
+    width: fit-content;
+  }
+  .hero-badge-dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; animation: pulse-dot 2s ease-in-out infinite; }
+  @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+  .hero-badge span { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+  .gr-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 5vw, 72px);
+    font-weight: 300; color: var(--white);
+    line-height: 1.06; margin-bottom: 28px; letter-spacing: -0.01em;
+  }
+  .gr-hero h1 em { font-style: italic; color: var(--gold-light); font-weight: 300; }
+  .gr-hero-desc {
+    color: rgba(255,255,255,0.6);
+    font-size: 16px; font-weight: 300; max-width: 480px; margin-bottom: 48px; line-height: 1.85;
+  }
+  .hero-trust-row {
+    display: flex; align-items: center; gap: 32px; flex-wrap: wrap;
+    margin-bottom: 48px; padding: 20px 0; border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .trust-badge { display: flex; align-items: center; gap: 8px; }
+  .trust-badge svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; flex-shrink: 0; }
+  .trust-badge span { font-size: 12px; color: rgba(255,255,255,0.55); letter-spacing: 0.04em; }
+  .hero-cta-row { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  /* ─── STICKY FORM PANEL ─── */
+  .gr-form-panel {
+    background: var(--white);
+    position: sticky; top: 76px;
+    height: calc(100vh - 76px);
+    overflow-y: auto;
+    border-left: 1px solid rgba(201,168,76,0.15);
+    display: flex; flex-direction: column;
+    z-index: 10;
+  }
+  .form-panel-header {
+    background: var(--gold);
+    padding: 28px 32px;
+    flex-shrink: 0;
+  }
+  .form-panel-header h3 {
+    font-family: var(--font-display);
+    font-size: 22px; font-weight: 500; color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .form-panel-header p { font-size: 13px; color: rgba(10,22,40,0.65); font-weight: 300; }
+  .form-panel-body { padding: 28px 32px; flex: 1; }
+  .fp-group { margin-bottom: 16px; }
+  .fp-group label {
+    display: block; font-size: 10px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--gray-600); margin-bottom: 6px; font-weight: 500;
+  }
+  .fp-group input, .fp-group select, .fp-group textarea {
+    width: 100%; border: 1px solid var(--gray-200); padding: 11px 14px;
+    font-size: 13px; color: var(--gray-800); font-family: var(--font-body);
+    font-weight: 300; background: var(--cream); outline: none;
+    transition: var(--transition); -webkit-appearance: none; resize: none;
+  }
+  .fp-group input:focus, .fp-group select:focus, .fp-group textarea:focus { border-color: var(--gold); background: var(--white); }
+  .fp-submit {
+    background: var(--navy); color: var(--white);
+    border: none; width: 100%; padding: 15px;
+    font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    font-family: var(--font-body); font-weight: 500; cursor: pointer;
+    transition: var(--transition); margin-top: 4px;
+  }
+  .fp-submit:hover { background: var(--navy-light); }
+  .form-privacy {
+    font-size: 11px; color: var(--gray-400);
+    text-align: center; margin-top: 12px; line-height: 1.6;
+  }
+  .form-panel-divider { height: 1px; background: var(--gray-200); margin: 20px 0; }
+  .form-quick-contact { text-align: center; }
+  .form-quick-contact p { font-size: 12px; color: var(--gray-400); margin-bottom: 8px; letter-spacing: 0.06em; }
+  .form-phone {
+    font-family: var(--font-display); font-size: 20px; color: var(--navy);
+    font-weight: 400; text-decoration: none; display: block;
+    transition: var(--transition);
+  }
+  .form-phone:hover { color: var(--gold); }
+
+  /* ─── SECTION COMMONS ─── */
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .section-eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .section-eyebrow-line { width: 32px; height: 1px; background: var(--gold); }
+  .section-eyebrow span { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+  .section-title { font-family: var(--font-display); font-size: clamp(30px, 3.5vw, 46px); font-weight: 300; color: var(--navy); line-height: 1.15; letter-spacing: -0.01em; }
+  .section-title em { font-style: italic; color: var(--gray-600); }
+
+  /* ─── HOW IT WORKS ─── */
+  .gr-how { background: var(--white); padding: 96px 0; }
+  .steps-timeline { position: relative; margin-top: 64px; }
+  .steps-timeline::before {
+    content: ''; position: absolute; left: 39px; top: 0; bottom: 0;
+    width: 1px; background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.1));
+  }
+  .timeline-step { display: flex; gap: 40px; margin-bottom: 56px; align-items: flex-start; }
+  .timeline-step:last-child { margin-bottom: 0; }
+  .step-circle {
+    width: 80px; height: 80px; flex-shrink: 0;
+    border: 1.5px solid var(--gold); background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 1;
+    transition: var(--transition);
+  }
+  .step-circle:hover { background: var(--gold-pale); }
+  .step-circle-num {
+    font-family: var(--font-display); font-size: 28px; color: var(--navy); font-weight: 300;
+  }
+  .step-body { padding-top: 18px; }
+  .step-title { font-family: var(--font-display); font-size: 24px; color: var(--navy); font-weight: 400; margin-bottom: 10px; }
+  .step-desc { font-size: 14px; color: var(--gray-600); line-height: 1.8; font-weight: 300; max-width: 560px; }
+  .step-tag {
+    display: inline-block; margin-top: 12px;
+    background: var(--gold-pale); color: var(--gray-600);
+    font-size: 11px; letter-spacing: 0.1em; padding: 4px 12px;
+    font-weight: 500; text-transform: uppercase;
+  }
+
+  /* ─── WHAT'S INCLUDED ─── */
+  .gr-included { background: var(--gray-100); padding: 96px 0; }
+  .included-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--gray-200); margin-top: 56px; }
+  .included-card {
+    background: var(--white); padding: 40px 36px;
+    transition: var(--transition); position: relative; overflow: hidden;
+  }
+  .included-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 3px; background: var(--gold); transform: scaleY(0);
+    transition: var(--transition); transform-origin: top;
+  }
+  .included-card:hover::before { transform: scaleY(1); }
+  .included-card:hover { transform: translateX(4px); }
+  .included-icon {
+    width: 52px; height: 52px; background: var(--navy);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+    transition: var(--transition);
+  }
+  .included-card:hover .included-icon { background: var(--gold); }
+  .included-icon svg { width: 22px; height: 22px; stroke: var(--gold); fill: none; transition: var(--transition); }
+  .included-card:hover .included-icon svg { stroke: var(--navy); }
+  .included-title { font-family: var(--font-display); font-size: 20px; color: var(--navy); font-weight: 400; margin-bottom: 10px; }
+  .included-desc { font-size: 13.5px; color: var(--gray-600); line-height: 1.75; font-weight: 300; }
+  .included-check { color: var(--green-ok); font-size: 11px; letter-spacing: 0.08em; margin-top: 12px; font-weight: 500; }
+
+  /* ─── COMPARISON TABLE ─── */
+  .gr-compare { background: var(--white); padding: 96px 0; }
+  .compare-table { width: 100%; border-collapse: collapse; margin-top: 56px; }
+  .compare-table th {
+    padding: 20px 24px; text-align: left;
+    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500;
+    border-bottom: 2px solid var(--gray-200);
+  }
+  .compare-table th:first-child { color: var(--gray-600); width: 35%; }
+  .compare-table th.col-standard { color: var(--gray-600); }
+  .compare-table th.col-gr {
+    color: var(--navy); background: var(--gold-pale);
+    border-bottom-color: var(--gold); position: relative;
+  }
+  .col-gr-badge {
+    position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--navy);
+    font-size: 9px; letter-spacing: 0.14em; padding: 3px 10px; white-space: nowrap;
+    font-weight: 600;
+  }
+  .compare-table td {
+    padding: 16px 24px; border-bottom: 1px solid var(--gray-100);
+    font-size: 14px; color: var(--gray-800); font-weight: 300;
+  }
+  .compare-table td.col-gr { background: rgba(245,237,218,0.3); }
+  .compare-table tr:hover td { background: var(--gray-100); }
+  .compare-table tr:hover td.col-gr { background: var(--gold-pale); }
+  .tick { color: var(--green-ok); font-size: 16px; font-weight: 600; }
+  .cross { color: #c0392b; font-size: 16px; }
+  .compare-row-label { font-weight: 400; color: var(--gray-800); }
+
+  /* ─── NUMBERS ─── */
+  .gr-numbers { background: var(--navy); padding: 80px 0; }
+  .numbers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.08); }
+  .number-cell {
+    background: var(--navy); padding: 48px 36px; text-align: center;
+    transition: var(--transition);
+  }
+  .number-cell:hover { background: var(--navy-mid); }
+  .number-value {
+    font-family: var(--font-display); font-size: 52px; color: var(--gold-light);
+    font-weight: 300; line-height: 1; margin-bottom: 10px;
+  }
+  .number-label { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.45); }
+  .number-sub { font-size: 13px; color: rgba(255,255,255,0.25); margin-top: 6px; font-weight: 300; }
+
+  /* ─── FAQ ─── */
+  .gr-faq { background: var(--cream); padding: 96px 0; }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px; }
+  .faq-item {
+    background: var(--white); border: 1px solid var(--gray-200);
+    overflow: hidden; transition: var(--transition);
+  }
+  .faq-item:hover { border-color: var(--gold); }
+  .faq-q {
+    padding: 22px 24px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 15px; font-weight: 400; color: var(--navy); line-height: 1.4;
+    user-select: none;
+  }
+  .faq-q .faq-icon {
+    width: 24px; height: 24px; flex-shrink: 0; margin-left: 16px;
+    border: 1px solid var(--gray-200); display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: var(--gold); transition: var(--transition);
+  }
+  .faq-item.open .faq-q { color: var(--gold); }
+  .faq-item.open .faq-q .faq-icon { background: var(--navy); border-color: var(--navy); color: var(--white); transform: rotate(45deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.2s ease;
+    font-size: 14px; color: var(--gray-600); font-weight: 300; line-height: 1.8;
+    padding: 0 24px;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding: 0 24px 22px; }
+
+  /* ─── TESTIMONIALS ─── */
+  .gr-testimonials { background: var(--white); padding: 96px 0; }
+  .testi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px; }
+  .testi-card {
+    background: var(--cream); border: 1px solid var(--gray-200); padding: 40px;
+    position: relative; transition: var(--transition);
+  }
+  .testi-card:hover { border-color: rgba(201,168,76,0.5); box-shadow: 0 8px 32px rgba(10,22,40,0.08); }
+  .testi-card-accent {
+    position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gold);
+  }
+  .testi-quote-mark {
+    font-family: var(--font-display); font-size: 72px; color: var(--gold);
+    line-height: 0.6; margin-bottom: 20px; opacity: 0.5; font-weight: 300;
+  }
+  .testi-text {
+    font-family: var(--font-display); font-style: italic; font-size: 18px;
+    color: var(--navy); line-height: 1.7; margin-bottom: 24px; font-weight: 300;
+  }
+  .testi-property {
+    background: var(--gold-pale); padding: 10px 14px; margin-bottom: 20px;
+    font-size: 12px; color: var(--gray-600); letter-spacing: 0.06em;
+  }
+  .testi-property strong { color: var(--navy); font-weight: 500; }
+  .testi-stars { color: var(--gold); font-size: 12px; letter-spacing: 4px; margin-bottom: 16px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 500; color: var(--white); flex-shrink: 0;
+  }
+  .testi-name { font-size: 14px; color: var(--navy); font-weight: 500; }
+  .testi-role { font-size: 12px; color: var(--gray-400); }
+
+  /* ─── ELIGIBILITY ─── */
+  .gr-eligibility { background: var(--navy); padding: 96px 0; }
+  .eligibility-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-top: 56px; }
+  .elig-yes, .elig-no { }
+  .elig-heading {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    font-weight: 500; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+  }
+  .elig-heading.yes { color: #5ec898; }
+  .elig-heading.no { color: rgba(255,255,255,0.4); }
+  .elig-list { list-style: none; }
+  .elig-list li {
+    padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 14px; font-weight: 300; display: flex; align-items: flex-start; gap: 12px; line-height: 1.5;
+  }
+  .elig-list li.yes { color: rgba(255,255,255,0.75); }
+  .elig-list li.no { color: rgba(255,255,255,0.35); }
+  .elig-tick { flex-shrink: 0; margin-top: 2px; }
+  .elig-cta-box {
+    margin-top: 56px; background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25);
+    padding: 36px; text-align: center;
+  }
+  .elig-cta-box p { color: rgba(255,255,255,0.6); font-size: 14px; font-weight: 300; margin-bottom: 20px; }
+  .elig-cta-box h3 { font-family: var(--font-display); font-size: 26px; color: var(--white); font-weight: 300; margin-bottom: 8px; }
+
+  /* ─── BOTTOM CTA ─── */
+  .gr-bottom-cta {
+    background: linear-gradient(135deg, var(--navy) 0%, #0f2448 100%);
+    padding: 96px 0;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .gr-bottom-cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 50%, rgba(30,53,96,0.5) 0%, transparent 60%);
+  }
+  .gr-bottom-cta .container { position: relative; z-index: 1; }
+  .gr-bottom-cta h2 { font-family: var(--font-display); font-size: clamp(36px,4vw,58px); color: var(--white); font-weight: 300; margin-bottom: 12px; }
+  .gr-bottom-cta h2 em { font-style: italic; color: var(--gold-light); }
+  .gr-bottom-cta p { color: rgba(255,255,255,0.55); font-size: 16px; font-weight: 300; margin-bottom: 48px; max-width: 560px; margin-left: auto; margin-right: auto; }
+  .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* ─── BUTTONS ─── */
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 15px 36px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    font-weight: 500; text-decoration: none; border: none; cursor: pointer;
+    transition: var(--transition); font-family: var(--font-body); display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline-white {
+    background: transparent; color: var(--white);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 15px 36px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    font-weight: 400; text-decoration: none; cursor: pointer;
+    transition: var(--transition); font-family: var(--font-body); display: inline-block;
+  }
+  .btn-outline-white:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-outline-navy {
+    background: transparent; color: var(--navy);
+    border: 1.5px solid var(--navy);
+    padding: 15px 36px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+    font-weight: 500; text-decoration: none; cursor: pointer;
+    transition: var(--transition); font-family: var(--font-body); display: inline-block;
+  }
+  .btn-outline-navy:hover { background: rgba(10,22,40,0.06); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.45);
+    padding: 56px 0 28px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  .footer-bottom-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.07);
+    font-size: 12px; color: rgba(255,255,255,0.25);
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-links-row { display: flex; gap: 24px; flex-wrap: wrap; }
+  .footer-links-row a { color: rgba(255,255,255,0.25); text-decoration: none; font-size: 12px; transition: var(--transition); }
+  .footer-links-row a:hover { color: rgba(201,168,76,0.7); }
+  .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; flex-wrap: wrap; gap: 32px; }
+  .footer-nav { display: flex; gap: 48px; flex-wrap: wrap; }
+  .footer-nav-col-title { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 14px; }
+  .footer-nav-links { list-style: none; }
+  .footer-nav-links li { margin-bottom: 8px; }
+  .footer-nav-links a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 13px; font-weight: 300; transition: var(--transition); }
+  .footer-nav-links a:hover { color: var(--gold-light); }
+
+  /* ─── FADE IN ─── */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+  .fd1 { transition-delay: 0.1s; }
+  .fd2 { transition-delay: 0.2s; }
+  .fd3 { transition-delay: 0.3s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .gr-hero { grid-template-columns: 1fr; min-height: auto; }
+    .gr-form-panel { position: static; height: auto; }
+    .gr-hero-content { padding: 80px 32px; }
+    .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+    .faq-grid { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .eligibility-grid { grid-template-columns: 1fr; gap: 40px; }
+    .included-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .included-grid { grid-template-columns: 1fr; }
+    .numbers-grid { grid-template-columns: 1fr 1fr; }
+    .compare-table { font-size: 13px; }
+    .compare-table td, .compare-table th { padding: 12px 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-links">
+      <a href="index.html">← Back to Main Site</a>
+    </div>
+    <div class="topbar-links">
+      <a href="tel:01582000000">📞 01582 000 000</a>
+      <a href="#claim-form">Sign In</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-mark"><div class="logo-diamond"></div></div>
+      <div class="logo-text">
+        <div class="logo-name">Peakline Estates</div>
+        <div class="logo-sub">Luton · Milton Keynes · Environs</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="property-sales.html">Buy</a></li>
+      <li><a href="lettings.html">Rent</a></li>
+      <li><a href="guaranteed-rent.html" class="active">Guaranteed Rent</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="#claim-form" class="nav-cta">Get My Quote</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO + STICKY FORM -->
+<section class="gr-hero">
+  <div class="gr-hero-pattern"></div>
+
+  <!-- LEFT: Content -->
+  <div class="gr-hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span>Now accepting new landlords — Luton & Milton Keynes</span>
+    </div>
+
+    <h1>Your Rent.<br><em>Guaranteed.</em><br>Every Month.<br>No Exceptions.</h1>
+
+    <p class="gr-hero-desc">We lease your property directly and pay you a fixed monthly rent — whether it's occupied, vacant, or undergoing maintenance. Zero voids. Zero arrears. Zero stress.</p>
+
+    <div class="hero-trust-row">
+      <div class="trust-badge">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Paid on the 1st, always</span>
+      </div>
+      <div class="trust-badge">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>ARLA Regulated</span>
+      </div>
+      <div class="trust-badge">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>3–5 year agreements</span>
+      </div>
+      <div class="trust-badge">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>500+ properties managed</span>
+      </div>
+    </div>
+
+    <div class="hero-cta-row">
+      <a href="#claim-form" class="btn-primary">Get My Free Quote</a>
+      <a href="#how-it-works" class="btn-outline-white">See How It Works</a>
+    </div>
+  </div>
+
+  <!-- RIGHT: Sticky Form -->
+  <div class="gr-form-panel" id="claim-form">
+    <div class="form-panel-header">
+      <h3>Get Your Free Quote</h3>
+      <p>Takes 60 seconds · No obligation · Response within 2 hours</p>
+    </div>
+    <div class="form-panel-body">
+      <div class="fp-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="John Smith">
+      </div>
+      <div class="fp-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="07700 000 000">
+      </div>
+      <div class="fp-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="john@email.com">
+      </div>
+      <div class="fp-group">
+        <label>Property Address</label>
+        <input type="text" placeholder="123 High Street, Luton">
+      </div>
+      <div class="fp-group">
+        <label>Property Type</label>
+        <select>
+          <option value="">Select type…</option>
+          <option>Detached House</option>
+          <option>Semi-Detached House</option>
+          <option>Terraced House</option>
+          <option>Flat / Apartment</option>
+          <option>HMO (House in Multiple Occupation)</option>
+          <option>Bungalow</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="fp-group">
+        <label>Number of Bedrooms</label>
+        <select>
+          <option value="">Select…</option>
+          <option>Studio</option>
+          <option>1 Bedroom</option>
+          <option>2 Bedrooms</option>
+          <option>3 Bedrooms</option>
+          <option>4 Bedrooms</option>
+          <option>5+ Bedrooms</option>
+        </select>
+      </div>
+      <div class="fp-group">
+        <label>Current Situation</label>
+        <select>
+          <option value="">Select…</option>
+          <option>Property is vacant</option>
+          <option>Currently tenanted</option>
+          <option>Tenant leaving soon</option>
+          <option>Just purchased</option>
+        </select>
+      </div>
+      <div class="fp-group">
+        <label>Anything else? (optional)</label>
+        <textarea rows="3" placeholder="Tell us more about your property or circumstances…"></textarea>
+      </div>
+      <button class="fp-submit" onclick="handleSubmit(this)">Get My Free Guaranteed Rent Quote →</button>
+      <p class="form-privacy">🔒 Your details are safe. We never share your information with third parties.</p>
+      <div class="form-panel-divider"></div>
+      <div class="form-quick-contact">
+        <p>Prefer to speak to someone?</p>
+        <a href="tel:01582000000" class="form-phone">01582 000 000</a>
+        <p style="font-size:11px;color:var(--gray-400);margin-top:6px;">Mon–Fri 9am–6pm · Sat 9am–4pm</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="gr-how" id="how-it-works">
+  <div class="container">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>Simple Process</span>
+    </div>
+    <h2 class="section-title">How Guaranteed Rent<br><em>Works for You</em></h2>
+    <div class="steps-timeline">
+
+      <div class="timeline-step fade-in">
+        <div class="step-circle"><div class="step-circle-num">1</div></div>
+        <div class="step-body">
+          <div class="step-title">Free Property Assessment</div>
+          <p class="step-desc">We visit your property at a time that suits you — completely free of charge and without obligation. Our specialist will assess the condition, location and rental potential, and present you with a guaranteed rent figure within 24 hours.</p>
+          <span class="step-tag">⏱ Takes 30–45 minutes</span>
+        </div>
+      </div>
+
+      <div class="timeline-step fade-in fd1">
+        <div class="step-circle"><div class="step-circle-num">2</div></div>
+        <div class="step-body">
+          <div class="step-title">Tailored Agreement</div>
+          <p class="step-desc">We present you with a bespoke guaranteed rent agreement — typically 3 to 5 years — with your monthly rent fixed for the entire duration. No hidden fees, no surprises, no management charges deducted. What we quote is what you receive.</p>
+          <span class="step-tag">📄 Clear, jargon-free contracts</span>
+        </div>
+      </div>
+
+      <div class="timeline-step fade-in fd2">
+        <div class="step-circle"><div class="step-circle-num">3</div></div>
+        <div class="step-body">
+          <div class="step-title">We Handle Everything</div>
+          <p class="step-desc">Once signed, we take over completely. Finding and vetting tenants, managing day-to-day maintenance, handling all compliance (gas safety, EPC, electrical), and ensuring the property is kept in excellent condition — it's all our responsibility, not yours.</p>
+          <span class="step-tag">🔧 Fully hands-free management</span>
+        </div>
+      </div>
+
+      <div class="timeline-step fade-in fd3">
+        <div class="step-circle"><div class="step-circle-num">4</div></div>
+        <div class="step-body">
+          <div class="step-title">Rent Paid — Every 1st of the Month</div>
+          <p class="step-desc">Your guaranteed rent lands in your bank account on the first of every month. Whether the property has 5 tenants or zero, whether there's a maintenance issue or an empty room — your income never stops. At the end of the agreement, your property is returned in the same or better condition.</p>
+          <span class="step-tag">💳 Direct bank transfer, on time, every time</span>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:64px;">
+      <a href="#claim-form" class="btn-primary">Start With a Free Assessment</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<section class="gr-included">
+  <div class="container">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>Everything Included</span>
+    </div>
+    <h2 class="section-title">No Hidden Fees.<br><em>No Nasty Surprises.</em></h2>
+    <div class="included-grid">
+
+      <div class="included-card fade-in">
+        <div class="included-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <div class="included-title">Fixed Monthly Rent</div>
+        <p class="included-desc">Receive the same agreed amount into your account every single month, for the full duration of the contract. We absorb all void periods and arrears — they're our problem, not yours.</p>
+        <div class="included-check">✓ Zero deductions</div>
+      </div>
+
+      <div class="included-card fade-in fd1">
+        <div class="included-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div class="included-title">Full Property Management</div>
+        <p class="included-desc">From tenant-find and check-in to routine inspections, maintenance, and check-out — every aspect of day-to-day management is handled entirely by our team. No midnight calls for you.</p>
+        <div class="included-check">✓ Completely hands-free</div>
+      </div>
+
+      <div class="included-card fade-in fd2">
+        <div class="included-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div class="included-title">Compliance & Certificates</div>
+        <p class="included-desc">We organise and renew all mandatory certificates — Gas Safety Record, Electrical Installation Condition Report (EICR), EPC, and any HMO licensing requirements. You stay fully legal, effortlessly.</p>
+        <div class="included-check">✓ Always fully compliant</div>
+      </div>
+
+      <div class="included-card fade-in">
+        <div class="included-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="included-title">Tenant Sourcing & Vetting</div>
+        <p class="included-desc">We find, reference-check and place quality tenants. Full credit, employment and right-to-rent checks are conducted on every occupant. We only house people we'd be happy to house ourselves.</p>
+        <div class="included-check">✓ Rigorous vetting process</div>
+      </div>
+
+      <div class="included-card fade-in fd1">
+        <div class="included-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="included-title">Maintenance & Repairs</div>
+        <p class="included-desc">Our trusted network of qualified tradespeople handle all reactive maintenance and planned works. Landlords are not charged for routine maintenance — this is our cost to bear as part of the agreement.</p>
+        <div class="included-check">✓ No surprise repair bills</div>
+      </div>
+
+      <div class="included-card fade-in fd2">
+        <div class="included-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="included-title">Property Returned Immaculate</div>
+        <p class="included-desc">At the end of the agreement, your property is professionally cleaned, any dilapidations remedied and returned to you in the same or better condition as when we took it over. Your asset is protected.</p>
+        <div class="included-check">✓ Asset protection guarantee</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="gr-compare">
+  <div class="container">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>Compare Your Options</span>
+    </div>
+    <h2 class="section-title">Guaranteed Rent vs<br><em>Standard Letting</em></h2>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th class="col-standard">Standard Letting Agent</th>
+          <th class="col-gr">
+            <div class="col-gr-badge">★ Recommended</div>
+            Peakline Guaranteed Rent
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="compare-row-label">Monthly rent guaranteed</td>
+          <td class="col-standard"><span class="cross">✗</span> Only when tenanted</td>
+          <td class="col-gr"><span class="tick">✓</span> Every single month</td>
+        </tr>
+        <tr>
+          <td class="compare-row-label">Void period coverage</td>
+          <td class="col-standard"><span class="cross">✗</span> You lose income</td>
+          <td class="col-gr"><span class="tick">✓</span> Fully covered by us</td>
+        </tr>
+        <tr>
+          <td class="compare-row-label">Rent arrears risk</td>
+          <td class="col-standard"><span class="cross">✗</span> Landlord's problem</td>
+          <td class="col-gr"><span class="tick">✓</span> We absorb all arrears</td>
+        </tr>
+        <tr>
+          <td class="compare-row-label">Management fee</td>
+          <td class="col-standard"><span class="cross">✗</span> 10–15% monthly</td>
+          <td class="col-gr"><span class="tick">✓</span> Zero — none whatsoever</td>
+        </tr>
+        <tr>
+          <td class="compare-row-label">Maintenance costs</td>
+          <td class="col-standard"><span class="cross">✗</span> Landlord pays</td>
+          <td class="col-gr"><span class="tick">✓</span> Included in our scheme</td>
+        </tr>
+        <tr>
+          <td class="compare-row-label">Compliance & certificates</td>
+          <td class="col-standard"><span class="cross">✗</span> Landlord arranges</td>
+          <td class="col-gr"><span class="tick">✓</span> We handle everything</td>
+        </tr>
+        <tr>
+          <td class="compare-row-label">Tenant disputes / evictions</td>
+          <td class="col-standard"><span class="cross">✗</span> Landlord's headache</td>
+          <td class="col-gr"><span class="tick">✓</span> Fully managed by us</td>
+        </tr>
+        <tr>
+          <td class="compare-row-label">Income predictability</td>
+          <td class="col-standard"><span class="cross">✗</span> Uncertain, variable</td>
+          <td class="col-gr"><span class="tick">✓</span> Fixed &amp; contractual</td>
+        </tr>
+        <tr>
+          <td class="compare-row-label">Landlord involvement</td>
+          <td class="col-standard">Regular attention required</td>
+          <td class="col-gr"><span class="tick">✓</span> Completely passive</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="text-align:center;margin-top:48px;">
+      <a href="#claim-form" class="btn-primary">Switch to Guaranteed Rent Today</a>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="gr-numbers">
+  <div class="container">
+    <div class="numbers-grid">
+      <div class="number-cell">
+        <div class="number-value">100%</div>
+        <div class="number-label">Rent Paid On Time</div>
+        <div class="number-sub">Every month, no exceptions</div>
+      </div>
+      <div class="number-cell">
+        <div class="number-value">£0</div>
+        <div class="number-label">Management Fees</div>
+        <div class="number-sub">No deductions, ever</div>
+      </div>
+      <div class="number-cell">
+        <div class="number-value">5yrs</div>
+        <div class="number-label">Max Agreement Length</div>
+        <div class="number-sub">Long-term income security</div>
+      </div>
+      <div class="number-cell">
+        <div class="number-value">48hr</div>
+        <div class="number-label">Quote Turnaround</div>
+        <div class="number-sub">Fast, no-obligation offer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="gr-testimonials">
+  <div class="container">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>Landlord Stories</span>
+    </div>
+    <h2 class="section-title">What Our Landlords<br><em>Say About Us</em></h2>
+    <div class="testi-grid">
+
+      <div class="testi-card fade-in">
+        <div class="testi-card-accent"></div>
+        <div class="testi-quote-mark">"</div>
+        <p class="testi-text">I was sceptical at first — how could anyone guarantee my rent when the property might be empty? But Peakline have paid me on the 1st of every month for 18 months straight, including two months where the property was vacant between tenants. I'll never go back to a standard agency.</p>
+        <div class="testi-property"><strong>Property:</strong> 4-bedroom HMO · Luton · £1,850/month guaranteed</div>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#1e3560,#c9a84c);">DK</div>
+          <div>
+            <div class="testi-name">David K.</div>
+            <div class="testi-role">HMO Landlord · Luton · 18 months on scheme</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card fade-in fd1">
+        <div class="testi-card-accent"></div>
+        <div class="testi-quote-mark">"</div>
+        <p class="testi-text">I live abroad and managing my Milton Keynes property remotely was a nightmare. Since Peakline took over on the guaranteed rent scheme, I haven't had a single call about a maintenance issue or a missed payment. The income just appears in my account. It's genuinely transformed my investment.</p>
+        <div class="testi-property"><strong>Property:</strong> 3-bedroom semi-detached · Milton Keynes · £1,300/month guaranteed</div>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#0d2040,#e2c97e);">AA</div>
+          <div>
+            <div class="testi-name">Amara A.</div>
+            <div class="testi-role">Overseas Landlord · Milton Keynes · 2 years on scheme</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card fade-in fd2">
+        <div class="testi-card-accent"></div>
+        <div class="testi-quote-mark">"</div>
+        <p class="testi-text">My previous tenant left the property in a terrible state. With Peakline's guaranteed rent, not only do I never have that worry — they returned my property after a difficult occupant in immaculate condition at absolutely no cost to me. The peace of mind is worth more than anything.</p>
+        <div class="testi-property"><strong>Property:</strong> 2-bedroom flat · Dunstable · £1,050/month guaranteed</div>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#1a3060,#c9a84c);">RW</div>
+          <div>
+            <div class="testi-name">Rachel W.</div>
+            <div class="testi-role">Landlord · Dunstable · 14 months on scheme</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card fade-in fd3">
+        <div class="testi-card-accent"></div>
+        <div class="testi-quote-mark">"</div>
+        <p class="testi-text">As a portfolio landlord with six properties, the guaranteed rent scheme has completely changed how I operate. Fixed income across all six units, no management fees, and I can focus on growing the portfolio rather than firefighting issues. Peakline are outstanding partners.</p>
+        <div class="testi-property"><strong>Portfolio:</strong> 6 properties across Luton & MK · £7,400/month combined</div>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#0a1628,#e2c97e);">MP</div>
+          <div>
+            <div class="testi-name">Marcus P.</div>
+            <div class="testi-role">Portfolio Landlord · Luton & MK · 3 years on scheme</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHO IS IT FOR -->
+<section class="gr-eligibility">
+  <div class="container">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>Is It Right for You?</span>
+    </div>
+    <h2 class="section-title" style="color:var(--white);">Ideal For <em style="color:var(--gold-light);">These Landlords</em></h2>
+    <div class="eligibility-grid">
+      <div>
+        <div class="elig-heading yes">
+          <span>✓</span> Great fit for our scheme
+        </div>
+        <ul class="elig-list">
+          <li class="yes"><span class="elig-tick">✓</span>Landlords tired of voids and unpaid rent</li>
+          <li class="yes"><span class="elig-tick">✓</span>Overseas or remote landlords who can't manage locally</li>
+          <li class="yes"><span class="elig-tick">✓</span>Buy-to-let investors who want passive income</li>
+          <li class="yes"><span class="elig-tick">✓</span>Portfolio landlords seeking simplified management</li>
+          <li class="yes"><span class="elig-tick">✓</span>First-time landlords unsure where to start</li>
+          <li class="yes"><span class="elig-tick">✓</span>Landlords with HMOs or large family homes</li>
+          <li class="yes"><span class="elig-tick">✓</span>Properties in Luton, MK or surrounding towns</li>
+        </ul>
+      </div>
+      <div>
+        <div class="elig-heading no">
+          ◌ May not be the right fit if…
+        </div>
+        <ul class="elig-list">
+          <li class="no"><span class="elig-tick" style="color:rgba(255,255,255,0.2);">—</span>You want to remain actively involved in daily management</li>
+          <li class="no"><span class="elig-tick" style="color:rgba(255,255,255,0.2);">—</span>Your property is outside our coverage areas</li>
+          <li class="no"><span class="elig-tick" style="color:rgba(255,255,255,0.2);">—</span>You're looking for a short-term (under 12 months) arrangement</li>
+          <li class="no"><span class="elig-tick" style="color:rgba(255,255,255,0.2);">—</span>The property requires major structural renovation first</li>
+        </ul>
+        <div class="elig-cta-box">
+          <h3>Not sure if you qualify?</h3>
+          <p>Speak to one of our specialists — we'll give you an honest answer within minutes. No pressure, no obligation.</p>
+          <a href="tel:01582000000" class="btn-primary">Call 01582 000 000</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="gr-faq">
+  <div class="container">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>Common Questions</span>
+    </div>
+    <h2 class="section-title">Your Questions,<br><em>Answered Honestly</em></h2>
+    <div class="faq-grid" style="margin-top:56px;">
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">How much below market rent will I receive? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Typically our guaranteed rent offer is 85–92% of the open market rental value. However, the trade-off is complete certainty — no voids, no arrears, no management fees and no maintenance costs. Most landlords find the guaranteed income outperforms what they'd actually receive from a standard let once all costs and voids are factored in.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">What if something breaks in the property? <span class="faq-icon">+</span></div>
+        <div class="faq-a">We cover routine maintenance and repairs as part of the scheme. As the lessee, we take on the responsibility for maintaining the property in good condition. You will only be expected to contribute to major structural issues that fall under your buildings insurance — everything else is handled and paid for by us.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">What happens at the end of the agreement? <span class="faq-icon">+</span></div>
+        <div class="faq-a">At the end of the lease agreement, we conduct a professional check-out and return the property to you in the same or better condition as when we took it over — freshly cleaned and with any dilapidations remedied at our cost. You can then renew with us or take a different approach entirely. No lock-in beyond the agreed term.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Can I still visit my property? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Yes, absolutely — though we'd ask for advance notice out of respect for tenants' privacy and legal right to quiet enjoyment. We carry out regular internal inspections and can share reports and photos with you at any time. Your property remains yours; we simply manage it on your behalf.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Do I need to have the property empty first? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Not necessarily. If you have existing tenants, we can often take over the management and transition into a guaranteed rent arrangement around the existing tenancy — or at its natural conclusion. We'll advise you on the best approach depending on your specific situation. Properties can also be vacant when we take them on.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Is the scheme regulated and legal? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Yes, entirely. Our guaranteed rent scheme operates under a standard commercial lease agreement, which is a well-established and legally sound arrangement in the UK. We are members of Propertymark (ARLA) and operate within all relevant housing legislation. We'd always recommend you seek independent legal advice before signing, and we positively encourage it.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">What areas do you cover? <span class="faq-icon">+</span></div>
+        <div class="faq-a">We currently cover Luton (all LU postcodes), Milton Keynes (all MK postcodes), Dunstable, Bedford, Harpenden, St Albans, Northampton and the wider commuter belt surrounding these areas. If you're unsure whether your property falls within our zone, simply call us and we'll confirm immediately.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">How quickly can we get started? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Very quickly. After your initial enquiry, we aim to visit the property within 48–72 hours and provide a written offer within 24 hours of the visit. If you're happy with the terms, contracts can be exchanged within 5–7 working days and we can take over immediately upon signing. For vacant properties, this means your income starts almost right away.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<section class="gr-bottom-cta">
+  <div class="container">
+    <div class="section-eyebrow" style="justify-content:center;margin-bottom:24px;">
+      <div class="section-eyebrow-line"></div>
+      <span>Take the First Step</span>
+      <div class="section-eyebrow-line"></div>
+    </div>
+    <h2>Ready for <em>Guaranteed Income?</em></h2>
+    <p>Join hundreds of landlords in Luton and Milton Keynes already benefiting from fixed, reliable rent — every month, without fail.</p>
+    <div class="cta-actions">
+      <a href="#claim-form" class="btn-primary">Get My Free Quote Now</a>
+      <a href="tel:01582000000" class="btn-outline-white">📞 Call 01582 000 000</a>
+    </div>
+    <div style="margin-top:40px;display:flex;justify-content:center;gap:48px;flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-display);font-size:32px;color:var(--gold-light);font-weight:300;">Free</div>
+        <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:4px;">No-obligation quote</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-display);font-size:32px;color:var(--gold-light);font-weight:300;">48hrs</div>
+        <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:4px;">We respond within</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-display);font-size:32px;color:var(--gold-light);font-weight:300;">£0</div>
+        <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:4px;">Upfront fees</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-family:var(--font-display);font-size:32px;color:var(--gold-light);font-weight:300;">3–5</div>
+        <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:4px;">Year agreements</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <a href="index.html" class="logo">
+        <div class="logo-mark"><div class="logo-diamond"></div></div>
+        <div class="logo-text">
+          <div class="logo-name">Peakline Estates</div>
+          <div class="logo-sub">Luton · Milton Keynes · Environs</div>
+        </div>
+      </a>
+      <div class="footer-nav">
+        <div>
+          <div class="footer-nav-col-title">Services</div>
+          <ul class="footer-nav-links">
+            <li><a href="property-sales.html">Property Sales</a></li>
+            <li><a href="lettings.html">Lettings</a></li>
+            <li><a href="property-management.html">Property Management</a></li>
+            <li><a href="property-management.html">HMO Management</a></li>
+            <li><a href="guaranteed-rent.html" style="color:var(--gold);font-weight:500;">Guaranteed Rent</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-nav-col-title">Areas</div>
+          <ul class="footer-nav-links">
+            <li><a href="index.html#areas">Luton</a></li>
+            <li><a href="index.html#areas">Milton Keynes</a></li>
+            <li><a href="index.html#areas">Dunstable</a></li>
+            <li><a href="index.html#areas">Bedford</a></li>
+            <li><a href="index.html#areas">Northampton</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-nav-col-title">Contact</div>
+          <ul class="footer-nav-links">
+            <li><a href="tel:01582000000">01582 000 000 (Luton)</a></li>
+            <li><a href="tel:01908000000">01908 000 000 (MK)</a></li>
+            <li><a href="/cdn-cgi/l/email-protection#3f565159507f4f5a5e545356515a5a4c4b5e4b5a4c115c50114a54"><span class="__cf_email__" data-cfemail="442d2a222b043421252f282d2a21213730253021376a272b6a312f">[email&#160;protected]</span></a></li>
+            <li><a href="index.html#contact">Mon–Fri: 9am–6pm</a></li>
+            <li><a href="index.html#contact">Sat: 9am–4pm</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <span>© 2024 Peakline Estates Ltd. All rights reserved. Registered in England & Wales. ARLA Member.</span>
+      <div class="footer-links-row">
+        <a href="index.html#contact">Privacy Policy</a>
+        <a href="index.html#contact">Terms</a>
+        <a href="index.html#contact">Cookies</a>
+        <a href="index.html">Main Site</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // FAQ accordion
+  function toggleFaq(el) {
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+    if (!isOpen) el.classList.add('open');
+  }
+
+  // Form submission feedback
+  function handleSubmit(btn) {
+    btn.textContent = 'Sending…';
+    btn.style.opacity = '0.7';
+    setTimeout(() => {
+      btn.textContent = '✓ Quote Request Sent — We\'ll be in touch within 2 hours';
+      btn.style.background = '#2a7a52';
+      btn.style.opacity = '1';
+    }, 1200);
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // Nav sh

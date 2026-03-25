@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  PEAKLINE ESTATES — PROPERTY MANAGEMENT                     ║
+  ║  File:     property-management.html                         ║
+  ║  Version:  1.2                                              ║
+  ║  Updated:  2024                                             ║
+  ║                                                             ║
+  ║  Version History:                                           ║
+  ║  v1.0 — Page created; linked from main site                ║
+  ║  v1.1 — All dead links resolved                            ║
+  ║  v1.2 — All links updated to index.html for GitHub Pages   ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Property Management | Peakline Estates – Luton & Milton Keynes</title>
+<meta name="description" content="Full property management for single lets and HMOs across Luton, Milton Keynes and surrounding areas. Completely hands-free management by Peakline Estates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#0a1628;--navy-mid:#132240;--navy-light:#1e3560;
+  --gold:#c9a84c;--gold-light:#e2c97e;--gold-pale:#f5edda;
+  --cream:#faf8f3;--white:#ffffff;
+  --gray-100:#f4f2ed;--gray-200:#e8e4db;--gray-400:#a09880;--gray-600:#6b6358;--gray-800:#3a342c;
+  --font-display:'Cormorant Garamond',Georgia,serif;
+  --font-body:'Jost','Helvetica Neue',sans-serif;
+  --tr:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--cream);color:var(--gray-800);line-height:1.7;font-size:15px;font-weight:300;}
+.topbar{background:var(--navy);color:var(--gray-400);font-size:12px;letter-spacing:0.06em;padding:8px 0;border-bottom:1px solid rgba(201,168,76,0.2);}
+.topbar-inner{max-width:1280px;margin:0 auto;padding:0 32px;display:flex;justify-content:space-between;align-items:center;}
+.topbar a{color:var(--gray-400);text-decoration:none;transition:var(--tr);}
+.topbar a:hover{color:var(--gold-light);}
+.topbar-links{display:flex;gap:24px;}
+nav{background:var(--navy);position:sticky;top:0;z-index:100;box-shadow:0 2px 40px rgba(0,0,0,0.35);}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:76px;}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;}
+.logo-mark{width:44px;height:44px;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;position:relative;}
+.logo-mark::before{content:'';position:absolute;inset:3px;border:0.5px solid rgba(201,168,76,0.3);}
+.logo-diamond{width:16px;height:16px;background:var(--gold);transform:rotate(45deg);}
+.logo-name{font-family:var(--font-display);font-size:22px;font-weight:600;color:var(--white);letter-spacing:0.03em;}
+.logo-sub{font-size:9px;letter-spacing:0.22em;color:var(--gold);text-transform:uppercase;}
+.nav-links{display:flex;list-style:none;}
+.nav-links a{display:block;padding:28px 18px;color:rgba(255,255,255,0.75);text-decoration:none;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;font-weight:400;transition:var(--tr);position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:18px;right:18px;height:2px;background:var(--gold);transform:scaleX(0);transition:var(--tr);}
+.nav-links a:hover{color:var(--white);}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);}
+.nav-links a.active{color:var(--gold-light);}
+.nav-cta{background:var(--gold);color:var(--navy)!important;padding:10px 22px!important;font-weight:500!important;letter-spacing:0.1em!important;margin-left:8px;}
+.nav-cta:hover{background:var(--gold-light)!important;}
+.nav-cta::after{display:none!important;}
+/* HERO */
+.page-hero{background:var(--navy);padding:0;display:grid;grid-template-columns:1fr 1fr;min-height:88vh;position:relative;overflow:hidden;}
+.page-hero-pattern{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);background-size:60px 60px;}
+.page-hero-content{display:flex;flex-direction:column;justify-content:center;padding:100px 80px;position:relative;z-index:2;}
+.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:24px;}
+.eyebrow-line{width:40px;height:1px;background:var(--gold);}
+.eyebrow span{font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);font-weight:400;}
+.page-hero h1{font-family:var(--font-display);font-size:clamp(44px,5vw,70px);font-weight:300;color:var(--white);line-height:1.06;margin-bottom:24px;}
+.page-hero h1 em{font-style:italic;color:var(--gold-light);}
+.hero-desc{color:rgba(255,255,255,0.6);font-size:16px;font-weight:300;max-width:460px;margin-bottom:44px;line-height:1.85;}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap;}
+.btn-gold{background:var(--gold);color:var(--navy);padding:14px 32px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-weight:500;text-decoration:none;border:none;cursor:pointer;transition:var(--tr);font-family:var(--font-body);display:inline-block;}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-1px);}
+.btn-ghost{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.35);padding:14px 32px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-weight:400;text-decoration:none;transition:var(--tr);font-family:var(--font-body);display:inline-block;}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+.hero-metrics{margin-top:56px;padding-top:40px;border-top:1px solid rgba(255,255,255,0.1);display:flex;gap:48px;}
+.metric-val{font-family:var(--font-display);font-size:36px;color:var(--gold-light);font-weight:300;line-height:1;}
+.metric-lbl{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-top:6px;}
+.page-hero-visual{position:relative;overflow:hidden;background:linear-gradient(135deg,#1a2f52,#0d1e38);}
+.page-hero-visual::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 65% 30%,rgba(201,168,76,0.13) 0%,transparent 60%);}
+/* SHARED */
+.container{max-width:1280px;margin:0 auto;padding:0 32px;}
+section{padding:96px 0;}
+.sec-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.sec-eyebrow-line{width:32px;height:1px;background:var(--gold);}
+.sec-eyebrow span{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);font-weight:500;}
+.sec-title{font-family:var(--font-display);font-size:clamp(30px,3.5vw,46px);font-weight:300;color:var(--navy);line-height:1.15;}
+.sec-title em{font-style:italic;color:var(--gray-600);}
+/* INCLUDED GRID */
+.inc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--gray-200);margin-top:56px;}
+.inc-card{background:var(--white);padding:36px;position:relative;overflow:hidden;transition:var(--tr);}
+.inc-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);transform:scaleY(0);transition:var(--tr);transform-origin:top;}
+.inc-card:hover::before{transform:scaleY(1);}
+.inc-card:hover{transform:translateX(4px);}
+.inc-icon{width:48px;height:48px;background:var(--navy);display:flex;align-items:center;justify-content:center;margin-bottom:18px;transition:var(--tr);}
+.inc-card:hover .inc-icon{background:var(--gold);}
+.inc-icon svg{width:22px;height:22px;stroke:var(--gold);fill:none;transition:var(--tr);}
+.inc-card:hover .inc-icon svg{stroke:var(--navy);}
+.inc-title{font-family:var(--font-display);font-size:20px;color:var(--navy);font-weight:400;margin-bottom:8px;}
+.inc-desc{font-size:13.5px;color:var(--gray-600);line-height:1.75;font-weight:300;}
+/* HMO SECTION */
+.hmo-section{background:var(--navy);padding:96px 0;}
+.hmo-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.hmo-content .sec-title{color:var(--white);}
+.hmo-content .sec-title em{color:var(--gold-light);}
+.hmo-desc{color:rgba(255,255,255,0.55);font-size:15px;font-weight:300;line-height:1.8;margin:16px 0 32px;}
+.hmo-features{list-style:none;}
+.hmo-features li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.07);font-size:14px;color:rgba(255,255,255,0.65);display:flex;gap:12px;align-items:flex-start;font-weight:300;line-height:1.5;}
+.hmo-tick{color:var(--gold);flex-shrink:0;}
+.hmo-visual{background:rgba(255,255,255,0.04);border:1px solid rgba(201,168,76,0.2);padding:48px;text-align:center;}
+.hmo-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(201,168,76,0.1);}
+.hmo-stat{background:var(--navy-mid);padding:32px;text-align:center;}
+.hmo-stat-val{font-family:var(--font-display);font-size:40px;color:var(--gold-light);font-weight:300;line-height:1;margin-bottom:6px;}
+.hmo-stat-lbl{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.35);}
+/* PROCESS */
+.steps-v{position:relative;margin-top:64px;}
+.steps-v::before{content:'';position:absolute;left:39px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--gold),rgba(201,168,76,0.1));}
+.step-row{display:flex;gap:40px;margin-bottom:52px;align-items:flex-start;}
+.step-row:last-child{margin-bottom:0;}
+.step-num-box{width:80px;height:80px;flex-shrink:0;border:1.5px solid var(--gold);background:var(--white);display:flex;align-items:center;justify-content:center;position:relative;z-index:1;transition:var(--tr);}
+.step-num-box:hover{background:var(--gold-pale);}
+.step-num{font-family:var(--font-display);font-size:28px;color:var(--navy);font-weight:300;}
+.step-body{padding-top:18px;}
+.step-title{font-family:var(--font-display);font-size:24px;color:var(--navy);font-weight:400;margin-bottom:8px;}
+.step-desc{font-size:14px;color:var(--gray-600);line-height:1.8;font-weight:300;max-width:560px;}
+.step-tag{display:inline-block;margin-top:12px;background:var(--gold-pale);color:var(--gray-600);font-size:11px;letter-spacing:0.1em;padding:4px 12px;font-weight:500;text-transform:uppercase;}
+/* TESTI */
+.testi-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px;}
+.testi-card{background:var(--white);border:1px solid var(--gray-200);padding:36px;position:relative;transition:var(--tr);}
+.testi-card:hover{border-color:rgba(201,168,76,0.5);}
+.testi-accent{position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold);}
+.testi-quote{font-family:var(--font-display);font-size:64px;color:var(--gold);line-height:0.5;margin-bottom:16px;opacity:0.4;font-weight:300;}
+.testi-text{font-family:var(--font-display);font-style:italic;font-size:17px;color:var(--navy);line-height:1.7;margin-bottom:20px;font-weight:300;}
+.testi-stars{color:var(--gold);font-size:12px;letter-spacing:4px;margin-bottom:16px;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.testi-av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:var(--white);flex-shrink:0;}
+.testi-name{font-size:14px;color:var(--navy);font-weight:500;}
+.testi-role{font-size:12px;color:var(--gray-400);}
+/* FORM */
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start;}
+.ci-block{margin-bottom:32px;}
+.ci-label{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:8px;}
+.ci-value{font-family:var(--font-display);font-size:18px;color:var(--navy);font-weight:300;line-height:1.5;}
+.ci-value a{color:var(--navy);text-decoration:none;transition:var(--tr);}
+.ci-value a:hover{color:var(--gold);}
+.form-box{background:var(--cream);padding:48px;}
+.form-box-title{font-family:var(--font-display);font-size:26px;color:var(--navy);font-weight:400;margin-bottom:28px;}
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--gray-600);margin-bottom:7px;font-weight:500;}
+.fg input,.fg select,.fg textarea{width:100%;border:1px solid var(--gray-200);padding:12px 16px;font-size:14px;color:var(--gray-800);font-family:var(--font-body);font-weight:300;background:var(--white);outline:none;transition:var(--tr);-webkit-appearance:none;resize:vertical;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold);}
+.fg textarea{min-height:100px;}
+.fg-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.fg-full{grid-column:1/-1;}
+/* CTA + FOOTER */
+.cta-bottom{background:var(--navy);padding:80px 0;text-align:center;position:relative;overflow:hidden;}
+.cta-bottom::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(201,168,76,0.07) 0%,transparent 65%);}
+.cta-bottom h2{font-family:var(--font-display);font-size:clamp(32px,4vw,52px);color:var(--white);font-weight:300;margin-bottom:12px;position:relative;}
+.cta-bottom h2 em{font-style:italic;color:var(--gold-light);}
+.cta-bottom p{color:rgba(255,255,255,0.5);font-size:15px;font-weight:300;margin-bottom:40px;position:relative;}
+footer{background:var(--navy);color:rgba(255,255,255,0.45);padding:56px 0 28px;border-top:1px solid rgba(201,168,76,0.2);}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:40px;flex-wrap:wrap;gap:32px;}
+.footer-nav{display:flex;gap:48px;flex-wrap:wrap;}
+.fnc-title{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:14px;}
+.fnc-links{list-style:none;}
+.fnc-links li{margin-bottom:8px;}
+.fnc-links a{color:rgba(255,255,255,0.4);text-decoration:none;font-size:13px;font-weight:300;transition:var(--tr);}
+.fnc-links a:hover{color:var(--gold-light);}
+.footer-bar{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid rgba(255,255,255,0.07);font-size:12px;color:rgba(255,255,255,0.25);flex-wrap:wrap;gap:16px;}
+.footer-bar a{color:rgba(255,255,255,0.25);text-decoration:none;transition:var(--tr);}
+.footer-bar a:hover{color:rgba(201,168,76,0.7);}
+.footer-bar-links{display:flex;gap:24px;}
+.fi{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.fi.vis{opacity:1;transform:none;}
+.fd1{transition-delay:0.1s;}.fd2{transition-delay:0.2s;}.fd3{transition-delay:0.3s;}
+@media(max-width:1024px){
+  .page-hero{grid-template-columns:1fr;}.page-hero-visual{display:none;}
+  .page-hero-content{padding:80px 32px;}
+  .inc-grid{grid-template-columns:1fr 1fr;}
+  .hmo-grid{grid-template-columns:1fr;}
+  .testi-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;gap:40px;}
+  .nav-links{display:none;}
+}
+@media(max-width:600px){.inc-grid{grid-template-columns:1fr;}.fg-grid{grid-template-columns:1fr;}.hero-metrics{flex-wrap:wrap;gap:28px;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-links"><a href="index.html">← Back to Main Site</a></div>
+    <div class="topbar-links"><a href="tel:01582000000">📞 01582 000 000</a><a href="index.html#contact">Sign In</a></div>
+  </div>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-mark"><div class="logo-diamond"></div></div>
+      <div class="logo-text"><div class="logo-name">Peakline Estates</div><div class="logo-sub">Luton · Milton Keynes · Environs</div></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="property-sales.html">Property Sales</a></li>
+      <li><a href="lettings.html">Lettings</a></li>
+      <li><a href="property-management.html" class="active">Management</a></li>
+      <li><a href="guaranteed-rent.html">Guaranteed Rent</a></li>
+      <li><a href="#enquire" class="nav-cta">Get a Quote</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="page-hero-pattern"></div>
+  <div class="page-hero-content">
+    <div class="eyebrow"><div class="eyebrow-line"></div><span>Property Management</span></div>
+    <h1>Truly <em>Hands-Free</em><br>Property<br>Management.</h1>
+    <p class="hero-desc">Single lets and HMOs managed to the highest standard — maintenance, compliance, rent collection, tenant relations and everything in between. You own the asset; we run it.</p>
+    <div class="cta-row">
+      <a href="#enquire" class="btn-gold">Get a Management Quote</a>
+      <a href="#included" class="btn-ghost">What's Included</a>
+    </div>
+    <div class="hero-metrics">
+      <div><div class="metric-val">500+</div><div class="metric-lbl">Properties Managed</div></div>
+      <div><div class="metric-val">24hr</div><div class="metric-lbl">Maintenance Response</div></div>
+      <div><div class="metric-val">100%</div><div class="metric-lbl">Compliance Record</div></div>
+    </div>
+  </div>
+  <div class="page-hero-visual">
+    <svg viewBox="0 0 560 700" xmlns="http://www.w3.org/2000/svg" style="position:absolute;bottom:0;width:100%;height:90%;">
+      <defs><linearGradient id="mgmt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1a3060"/><stop offset="100%" stop-color="#0d1e38"/></linearGradient></defs>
+      <!-- Management dashboard visual -->
+      <!-- Central building -->
+      <rect x="150" y="200" width="260" height="400" fill="url(#mgmt)" stroke="rgba(201,168,76,0.2)" stroke-width="0.5"/>
+      <!-- Floors -->
+      <line x1="150" y1="300" x2="410" y2="300" stroke="rgba(201,168,76,0.08)" stroke-width="0.5"/>
+      <line x1="150" y1="400" x2="410" y2="400" stroke="rgba(201,168,76,0.08)" stroke-width="0.5"/>
+      <line x1="150" y1="500" x2="410" y2="500" stroke="rgba(201,168,76,0.08)" stroke-width="0.5"/>
+      <!-- Windows -->
+      <g fill="rgba(201,168,76,0.25)">
+        <rect x="170" y="220" width="40" height="30" rx="1"/><rect x="230" y="220" width="40" height="30" rx="1"/>
+        <rect x="290" y="220" width="40" height="30" rx="1"/><rect x="350" y="220" width="40" height="30" rx="1"/>
+        <rect x="170" y="320" width="40" height="30" rx="1"/><rect x="290" y="320" width="40" height="30" rx="1"/>
+        <rect x="350" y="320" width="40" height="30" rx="1"/>
+        <rect x="230" y="420" width="40" height="30" rx="1"/><rect x="350" y="420" width="40" height="30" rx="1"/>
+      </g>
+      <g fill="rgba(201,168,76,0.1)">
+        <rect x="230" y="320" width="40" height="30" rx="1"/><rect x="170" y="420" width="40" height="30" rx="1"/>
+        <rect x="290" y="420" width="40" height="30" rx="1"/>
+      </g>
+      <!-- Management icons floating around -->
+      <!-- Maintenance wrench icon -->
+      <g transform="translate(60,280)">
+        <rect x="0" y="0" width="60" height="60" rx="2" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.2)" stroke-width="0.5"/>
+        <text x="30" y="38" text-anchor="middle" font-size="22" fill="rgba(201,168,76,0.5)">🔧</text>
+      </g>
+      <!-- Compliance tick -->
+      <g transform="translate(440,200)">
+        <rect x="0" y="0" width="60" height="60" rx="2" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.2)" stroke-width="0.5"/>
+        <text x="30" y="38" text-anchor="middle" font-size="22" fill="rgba(201,168,76,0.5)">✓</text>
+      </g>
+      <!-- Rent / money -->
+      <g transform="translate(440,340)">
+        <rect x="0" y="0" width="60" height="60" rx="2" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.2)" stroke-width="0.5"/>
+        <text x="30" y="38" text-anchor="middle" font-size="22" fill="rgba(201,168,76,0.5)">£</text>
+      </g>
+      <!-- Inspection -->
+      <g transform="translate(60,400)">
+        <rect x="0" y="0" width="60" height="60" rx="2" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.2)" stroke-width="0.5"/>
+        <text x="30" y="38" text-anchor="middle" font-size="22" fill="rgba(201,168,76,0.5)">📋</text>
+      </g>
+      <!-- Connecting lines to building -->
+      <line x1="120" y1="310" x2="150" y2="310" stroke="rgba(201,168,76,0.15)" stroke-width="0.5" stroke-dasharray="3,3"/>
+      <line x1="120" y1="430" x2="150" y2="430" stroke="rgba(201,168,76,0.15)" stroke-width="0.5" stroke-dasharray="3,3"/>
+      <line x1="410" y1="230" x2="440" y2="230" stroke="rgba(201,168,76,0.15)" stroke-width="0.5" stroke-dasharray="3,3"/>
+      <line x1="410" y1="370" x2="440" y2="370" stroke="rgba(201,168,76,0.15)" stroke-width="0.5" stroke-dasharray="3,3"/>
+      <!-- Door -->
+      <rect x="255" y="530" width="50" height="70" rx="1" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.3)" stroke-width="0.5"/>
+      <circle cx="298" cy="568" r="3" fill="rgba(201,168,76,0.5)"/>
+      <!-- MANAGED badge -->
+      <rect x="170" y="488" width="90" height="26" rx="2" fill="rgba(201,168,76,0.8)"/>
+      <text x="215" y="506" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#0a1628" font-weight="bold" letter-spacing="2">MANAGED</text>
+      <rect x="0" y="598" width="560" height="3" fill="rgba(201,168,76,0.12)"/>
+      <circle cx="480" cy="80" r="1.2" fill="rgba(201,168,76,0.5)"/>
+      <circle cx="60" cy="160" r="1" fill="rgba(255,255,255,0.4)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<section style="background:var(--white);" id="included">
+  <div class="container">
+    <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span>What's Included</span></div>
+    <h2 class="sec-title">Complete Management —<br><em>Nothing Left to Chance</em></h2>
+    <div class="inc-grid">
+      <div class="inc-card fi">
+        <div class="inc-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="inc-title">Tenant Management</div>
+        <p class="inc-desc">Full tenant sourcing, rigorous referencing, move-in coordination and all ongoing tenant relations — queries, notices, renewals and check-outs handled professionally.</p>
+      </div>
+      <div class="inc-card fi fd1">
+        <div class="inc-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <div class="inc-title">Rent Collection</div>
+        <p class="inc-desc">Monthly rent collected, statements issued and funds transferred directly to you. Arrears chased proactively — you never have to have an awkward conversation with a tenant.</p>
+      </div>
+      <div class="inc-card fi fd2">
+        <div class="inc-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <div class="inc-title">Maintenance & Repairs</div>
+        <p class="inc-desc">Our trusted tradespeople respond within 24 hours to urgent issues and schedule all planned maintenance. You approve work above agreed thresholds — everything else is handled automatically.</p>
+      </div>
+      <div class="inc-card fi">
+        <div class="inc-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <div class="inc-title">Legal Compliance</div>
+        <p class="inc-desc">We manage Gas Safety Certificates, EICRs, EPCs, Legionella Risk Assessments, Right-to-Rent checks and all other legal requirements — keeping you safe and fully compliant at all times.</p>
+      </div>
+      <div class="inc-card fi fd1">
+        <div class="inc-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div class="inc-title">Regular Inspections</div>
+        <p class="inc-desc">We conduct routine property inspections, providing you with written reports and photographs. Any issues are flagged and resolved proactively — protecting your asset's condition long-term.</p>
+      </div>
+      <div class="inc-card fi fd2">
+        <div class="inc-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="inc-title">Landlord Online Portal</div>
+        <p class="inc-desc">Access your statements, documents, inspection reports and property updates at any time through your personal landlord portal. Full transparency — everything in one place, 24/7.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HMO MANAGEMENT -->
+<section class="hmo-section">
+  <div class="container">
+    <div class="hmo-grid">
+      <div class="hmo-content">
+        <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span>Specialist Service</span></div>
+        <h2 class="sec-title">HMO Management —<br><em>Our Speciality</em></h2>
+        <p class="hmo-desc">Houses in Multiple Occupation require a very different level of expertise to standard single lets. Our specialist HMO management service covers every aspect of running your licensed property compliantly and profitably.</p>
+        <ul class="hmo-features">
+          <li><span class="hmo-tick">◆</span>HMO licence application and renewal management</li>
+          <li><span class="hmo-tick">◆</span>Room-by-room marketing and individual tenant management</li>
+          <li><span class="hmo-tick">◆</span>Communal area maintenance and cleaning coordination</li>
+          <li><span class="hmo-tick">◆</span>Fire safety compliance — detectors, signage, escape routes</li>
+          <li><span class="hmo-tick">◆</span>Bills management option (utilities, broadband)</li>
+          <li><span class="hmo-tick">◆</span>Council and licensing authority liaison</li>
+          <li><span class="hmo-tick">◆</span>Higher yields maximised through optimised room rates</li>
+        </ul>
+        <a href="#enquire" class="btn-gold" style="display:inline-block;margin-top:32px;">Enquire About HMO Management</a>
+      </div>
+      <div class="hmo-visual">
+        <div style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-weight:500;">HMO vs Single Let Returns</div>
+        <div class="hmo-stat-row">
+          <div class="hmo-stat"><div class="hmo-stat-val">7–9%</div><div class="hmo-stat-lbl">Typical HMO Yield</div></div>
+          <div class="hmo-stat"><div class="hmo-stat-val">4–5%</div><div class="hmo-stat-lbl">Typical Single Let Yield</div></div>
+          <div class="hmo-stat"><div class="hmo-stat-val">£0</div><div class="hmo-stat-lbl">Licence Hassle for You</div></div>
+          <div class="hmo-stat"><div class="hmo-stat-val">24hr</div><div class="hmo-stat-lbl">Maintenance Response</div></div>
+        </div>
+        <p style="color:rgba(255,255,255,0.3);font-size:12px;margin-top:16px;font-weight:300;">*Yields are indicative and vary by location and property type</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section style="background:var(--cream);" id="process">
+  <div class="container">
+    <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span>Getting Started</span></div>
+    <h2 class="sec-title">How We Take Over<br><em>Your Property</em></h2>
+    <div class="steps-v">
+      <div class="step-row fi"><div class="step-num-box"><div class="step-num">1</div></div><div class="step-body"><div class="step-title">Management Consultation</div><p class="step-desc">We meet to understand your property, current situation and goals. We review any existing tenancies, compliance status and identify any immediate actions required — giving you an honest picture from day one.</p><span class="step-tag">Free · No obligation</span></div></div>
+      <div class="step-row fi fd1"><div class="step-num-box"><div class="step-num">2</div></div><div class="step-body"><div class="step-title">Onboarding & Compliance Check</div><p class="step-desc">We audit all existing documentation, arrange any outstanding certificates and set up your landlord portal. Any compliance gaps are addressed immediately — your property is brought fully up to standard.</p><span class="step-tag">Typically 5–7 working days</span></div></div>
+      <div class="step-row fi fd2"><div class="step-num-box"><div class="step-num">3</div></div><div class="step-body"><div class="step-title">We Take Over</div><p class="step-desc">From this point, we handle everything. Tenants are introduced to their new property manager, maintenance lines are activated and rent collection begins. You simply watch the income arrive each month.</p><span class="step-tag">Seamless handover</span></div></div>
+      <div class="step-row fi fd3"><div class="step-num-box"><div class="step-num">4</div></div><div class="step-body"><div class="step-title">Ongoing Management & Reporting</div><p class="step-desc">Monthly statements, quarterly inspection reports and annual reviews keep you fully informed. Your dedicated property manager is always available — one call for everything, always responsive.</p><span class="step-tag">Dedicated property manager</span></div></div>
+    </div>
+    <div style="text-align:center;margin-top:56px;"><a href="#enquire" class="btn-gold">Get a Free Management Quote</a></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="background:var(--gray-100);">
+  <div class="container">
+    <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span>Landlord Feedback</span></div>
+    <h2 class="sec-title">What Managed<br><em>Landlords Say</em></h2>
+    <div class="testi-grid">
+      <div class="testi-card fi">
+        <div class="testi-accent"></div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">Peakline have managed my 6-bedroom HMO in Luton for over two years. The compliance alone used to take me days every year — now it's completely handled. The occupancy has stayed above 95% throughout.</p>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-author">
+          <div class="testi-av" style="background:linear-gradient(135deg,#1e3560,#c9a84c);">BO</div>
+          <div><div class="testi-name">Ben O.</div><div class="testi-role">HMO Landlord · Luton · 6-bed HMO</div></div>
+        </div>
+      </div>
+      <div class="testi-card fi fd1">
+        <div class="testi-accent"></div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">I handed over management of my three Milton Keynes properties to Peakline eight months ago. My only involvement is checking my bank statements. The reporting is detailed, the communication is excellent and my tenants are happy.</p>
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-author">
+          <div class="testi-av" style="background:linear-gradient(135deg,#0d2040,#e2c97e);">FC</div>
+          <div><div class="testi-name">Fatima C.</div><div class="testi-role">Portfolio Landlord · Milton Keynes · 3 properties</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENQUIRY -->
+<section style="background:var(--white);" id="enquire">
+  <div class="container">
+    <div class="sec-eyebrow"><div class="sec-eyebrow-line"></div><span>Get a Quote</span></div>
+    <h2 class="sec-title" style="margin-bottom:56px;">Request a Free<br><em>Management Proposal</em></h2>
+    <div class="contact-grid">
+      <div>
+        <div class="ci-block"><div class="ci-label">Call Us</div><div class="ci-value"><a href="tel:01582000000">01582 000 000</a></div></div>
+        <div class="ci-block"><div class="ci-label">Email</div><div class="ci-value"><a href="/cdn-cgi/l/email-protection#e588848b84828088808b91a59580848e898c8b8080969184918096cb868acb908e"><span class="__cf_email__" data-cfemail="224f434c4345474f474c5662524743494e4b4c47475156435647510c414d0c5749">[email&#160;protected]</span></a></div></div>
+        <div class="ci-block"><div class="ci-label">Hours</div><div class="ci-value" style="font-size:15px;">Mon–Fri 9am–6pm · Sat 9am–4pm</div></div>
+      </div>
+      <div class="form-box">
+        <div class="form-box-title">Tell Us About Your Property</div>
+        <div class="fg-grid">
+          <div class="fg"><label>First Name</label><input type="text" placeholder="John"></div>
+          <div class="fg"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+          <div class="fg"><label>Phone</label><input type="tel" placeholder="07700 000 000"></div>
+          <div class="fg"><label>Email</label><input type="email" placeholder="john@email.com"></div>
+          <div class="fg fg-full"><label>Property Address</label><input type="text" placeholder="Full property address"></div>
+          <div class="fg"><label>Property Type</label><select><option>Single Let — House</option><option>Single Let — Flat</option><option>HMO (Licensed)</option><option>HMO (Unlicensed)</option><option>Portfolio (Multiple Properties)</option></select></div>
+          <div class="fg"><label>No. of Units / Rooms</label><select><option>1</option><option>2–3</option><option>4–5</option><option>6–7</option><option>8+</option></select></div>
+          <div class="fg fg-full"><label>Current Situation</label><select><option>Currently self-managing</option><option>With another agent — looking to switch</option><option>New landlord / just purchased</option><option>Property currently vacant</option></select></div>
+          <div class="fg fg-full"><label>Anything else?</label><textarea placeholder="Any details that would help us prepare a tailored proposal…"></textarea></div>
+          <div class="fg fg-full"><button class="btn-gold" style="width:100%;padding:16px;font-size:12px;cursor:pointer;" onclick="this.textContent='✓ Request Received — We\'ll prepare your proposal';this.style.background='#2a7a52';this.style.color='white';">Request My Free Management Proposal →</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<div class="cta-bottom">
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="sec-eyebrow" style="justify-content:center;margin-bottom:20px;"><div class="sec-eyebrow-line"></div><span>Other Services</span><div class="sec-eyebrow-line"></div></div>
+    <h2>Explore Our <em>Full Range of Services</em></h2>
+    <p>From sales and lettings to our market-leading guaranteed rent scheme.</p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+      <a href="property-sales.html" class="btn-gold">Property Sales</a>
+      <a href="lettings.html" class="btn-ghost">Lettings</a>
+      <a href="guaranteed-rent.html" class="btn-ghost">Guaranteed Rent</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <a href="index.html" class="logo"><div class="logo-mark"><div class="logo-diamond"></div></div><div class="logo-text"><div class="logo-name">Peakline Estates</div><div class="logo-sub">Est. 2024</div></div></a>
+      <div class="footer-nav">
+        <div><div class="fnc-title">Services</div><ul class="fnc-links"><li><a href="property-sales.html">Property Sales</a></li><li><a href="lettings.html">Lettings</a></li><li><a href="property-management.html" style="color:var(--gold);">Property Management</a></li><li><a href="guaranteed-rent.html">Guaranteed Rent</a></li></ul></div>
+        <div><div class="fnc-title">Areas</div><ul class="fnc-links"><li><a href="index.html#areas">Luton</a></li><li><a href="index.html#areas">Milton Keynes</a></li><li><a href="index.html#areas">Dunstable</a></li><li><a href="index.html#areas">Bedford</a></li></ul></div>
+        <div><div class="fnc-title">Contact</div><ul class="fnc-links"><li><a href="tel:01582000000">01582 000 000</a></li><li><a href="/cdn-cgi/l/email-protection#7b161a151a1c1e161e150f3b0b1e1a101712151e1e080f1a0f1e08551814550e10"><span class="__cf_email__" data-cfemail="4528242b24222028202b31053520242e292c2b20203631243120366b262a6b302e">[email&#160;protected]</span></a></li></ul></div>
+      </div>
+    </div>
+    <div class="footer-bar"><span>© 2024 Peakline Estates Ltd. All rights reserved.</span><div class="footer-bar-links"><a href="index.html#contact">Privacy</a><a href="index.html#contact">Terms</a><a href="index.html">Main Site</a></div></div>
+  </div>
+</footer>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+cons

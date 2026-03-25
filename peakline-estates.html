@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  PEAKLINE ESTATES — MAIN SITE                               ║
+  ║  File:     index.html                            ║
+  ║  Version:  7.0                                              ║
+  ║  Updated:  2024                                             ║
+  ║                                                             ║
+  ║  Version History:                                           ║
+  ║  v1.0 — Initial site build                                  ║
+  ║  v2.0 — Guaranteed rent sub-page created & linked          ║
+  ║  v3.0 — Nav gold link & clickable service card             ║
+  ║  v4.0 — 3 new sub-pages; bottom service cards added        ║
+  ║  v5.0 — All dead links fixed on main page                  ║
+  ║  v6.0 — All dead links fixed across all sub-pages          ║
+  ║  v7.0 — All links updated to index.html for GitHub Pages   ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peakline Estates – Property Sales, Lettings & Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #132240;
+    --navy-light: #1e3560;
+    --gold: #c9a84c;
+    --gold-light: #e2c97e;
+    --gold-pale: #f5edda;
+    --cream: #faf8f3;
+    --white: #ffffff;
+    --gray-100: #f4f2ed;
+    --gray-200: #e8e4db;
+    --gray-400: #a09880;
+    --gray-600: #6b6358;
+    --gray-800: #3a342c;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Jost', 'Helvetica Neue', sans-serif;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--gray-800);
+    line-height: 1.7;
+    font-size: 15px;
+    font-weight: 300;
+  }
+
+  /* ─── TOPBAR ─── */
+  .topbar {
+    background: var(--navy);
+    color: var(--gray-400);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .topbar a { color: var(--gray-400); text-decoration: none; transition: var(--transition); }
+  .topbar a:hover { color: var(--gold-light); }
+  .topbar-links { display: flex; gap: 24px; }
+
+  /* ─── NAV ─── */
+  nav {
+    background: var(--navy);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 40px rgba(0,0,0,0.35);
+  }
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+  .logo-mark {
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .logo-mark::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 0.5px solid rgba(201,168,76,0.3);
+  }
+  .logo-diamond {
+    width: 16px;
+    height: 16px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+  .logo-text { line-height: 1.15; }
+  .logo-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.03em;
+  }
+  .logo-sub {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 0;
+  }
+  .nav-links li { position: relative; }
+  .nav-links a {
+    display: block;
+    padding: 28px 18px;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: var(--transition);
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 18px; right: 18px;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: var(--transition);
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  .nav-links a.nav-gr { color: var(--gold-light) !important; }
+  .nav-links a.nav-gr::after { background: var(--gold-light); }
+
+  /* Dropdown */
+  .dropdown { position: relative; }
+  .dropdown-menu {
+    position: absolute;
+    top: 100%; left: 0;
+    background: var(--navy-mid);
+    min-width: 220px;
+    border-top: 2px solid var(--gold);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: var(--transition);
+    z-index: 200;
+  }
+  .dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .dropdown-menu a {
+    padding: 12px 20px;
+    font-size: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    letter-spacing: 0.06em;
+  }
+  .dropdown-menu a:last-child { border-bottom: none; }
+  .dropdown-menu a::after { display: none; }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--navy) !important;
+    padding: 10px 22px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.1em !important;
+    transition: var(--transition) !important;
+    margin-left: 8px;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--navy);
+    min-height: 92vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 80px 80px 80px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .hero-eyebrow-line { width: 40px; height: 1px; background: var(--gold); }
+  .hero-eyebrow span {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.08;
+    margin-bottom: 28px;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+    font-weight: 300;
+  }
+  .hero-desc {
+    color: rgba(255,255,255,0.6);
+    font-size: 15px;
+    font-weight: 300;
+    max-width: 420px;
+    margin-bottom: 48px;
+    line-height: 1.8;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 14px 32px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: var(--font-body);
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 14px 32px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 400;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: var(--font-body);
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    margin-top: 60px;
+    display: flex;
+    gap: 48px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .hero-stat-value {
+    font-family: var(--font-display);
+    font-size: 36px;
+    color: var(--gold-light);
+    font-weight: 300;
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-top: 6px;
+  }
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-image-stack {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #1a2f52 0%, #0d1e38 100%);
+  }
+  .hero-image-stack::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 30%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 30% 80%, rgba(30,53,96,0.8) 0%, transparent 60%);
+  }
+  /* Decorative house silhouette */
+  .hero-silhouette {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 65%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 40px;
+    gap: 0;
+  }
+  /* Search bar */
+  .hero-search {
+    position: absolute;
+    bottom: -28px;
+    left: 40px;
+    right: 40px;
+    background: var(--white);
+    padding: 28px 32px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    z-index: 10;
+    border-top: 3px solid var(--gold);
+  }
+  .hero-search-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .search-tab {
+    padding: 8px 24px 12px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: var(--transition);
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: var(--font-body);
+  }
+  .search-tab.active {
+    color: var(--navy);
+    border-bottom-color: var(--gold);
+    font-weight: 500;
+  }
+  .search-tab:hover { color: var(--navy); }
+  .search-fields { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
+  .search-field label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 6px;
+  }
+  .search-field select, .search-field input {
+    width: 100%;
+    border: 1px solid var(--gray-200);
+    padding: 11px 14px;
+    font-size: 13px;
+    color: var(--gray-800);
+    font-family: var(--font-body);
+    font-weight: 300;
+    background: var(--cream);
+    outline: none;
+    transition: var(--transition);
+    -webkit-appearance: none;
+  }
+  .search-field select:focus, .search-field input:focus {
+    border-color: var(--gold);
+    background: var(--white);
+  }
+  .search-btn {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    padding: 12px 28px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-family: var(--font-body);
+    cursor: pointer;
+    font-weight: 400;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+  .search-btn:hover { background: var(--navy-light); }
+
+  /* ─── SECTION COMMONS ─── */
+  section { padding: 96px 0; }
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .section-eyebrow-line { width: 32px; height: 1px; background: var(--gold); }
+  .section-eyebrow span {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 3.5vw, 46px);
+    font-weight: 300;
+    color: var(--navy);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .section-title em { font-style: italic; color: var(--gray-600); }
+  .section-desc {
+    color: var(--gray-600);
+    max-width: 560px;
+    margin-top: 16px;
+    font-weight: 300;
+    line-height: 1.8;
+    font-size: 15px;
+  }
+  .section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 56px;
+    gap: 32px;
+  }
+  .btn-text {
+    color: var(--navy);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+  .btn-text::after { content: '→'; transition: var(--transition); }
+  .btn-text:hover { color: var(--gold); }
+  .btn-text:hover::after { transform: translateX(4px); }
+
+  /* ─── SERVICES ─── */
+  .services { background: var(--cream); padding-top: 128px; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--gray-200);
+    border: 1px solid var(--gray-200);
+  }
+  .service-card {
+    background: var(--white);
+    padding: 44px 36px;
+    transition: var(--transition);
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: var(--transition);
+    transform-origin: left;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(10,22,40,0.12); z-index: 1; }
+  .service-number {
+    font-family: var(--font-display);
+    font-size: 48px;
+    color: var(--gray-200);
+    line-height: 1;
+    margin-bottom: 24px;
+    font-weight: 300;
+    transition: var(--transition);
+  }
+  .service-card:hover .service-number { color: var(--gold-pale); }
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .service-icon svg { width: 100%; height: 100%; stroke: var(--navy); fill: none; }
+  .service-card:hover .service-icon svg { stroke: var(--gold); }
+  .service-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .service-desc {
+    font-size: 13.5px;
+    color: var(--gray-600);
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+  .service-link {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: var(--transition);
+  }
+  .service-link::after { content: '→'; transition: var(--transition); }
+  .service-link:hover::after { transform: translateX(4px); }
+
+  /* ─── WHY US BAND ─── */
+  .why-band {
+    background: var(--navy);
+    padding: 72px 0;
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 48px;
+  }
+  .why-item { text-align: center; }
+  .why-icon-wrap {
+    width: 56px;
+    height: 56px;
+    border: 1px solid rgba(201,168,76,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    transition: var(--transition);
+  }
+  .why-icon-wrap:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+  .why-icon-wrap svg { width: 24px; height: 24px; stroke: var(--gold); fill: none; }
+  .why-value {
+    font-family: var(--font-display);
+    font-size: 40px;
+    color: var(--gold-light);
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .why-label {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+  .why-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 8px;
+    font-weight: 300;
+  }
+
+  /* ─── AREAS ─── */
+  .areas { background: var(--gray-100); }
+  .areas-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+  .area-card {
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .area-card:hover { box-shadow: 0 16px 48px rgba(10,22,40,0.14); transform: translateY(-4px); }
+  .area-visual {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+  }
+  /* SVG city skylines embedded */
+  .area-visual svg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+  .area-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(10,22,40,0.7) 0%, transparent 60%);
+  }
+  .area-badge {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    font-weight: 500;
+  }
+  .area-content { padding: 28px 28px 32px; }
+  .area-name {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .area-region {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .area-desc {
+    font-size: 13.5px;
+    color: var(--gray-600);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+  .area-stats { display: flex; gap: 24px; }
+  .area-stat { border-left: 2px solid var(--gold-pale); padding-left: 12px; }
+  .area-stat-value {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--navy);
+    font-weight: 300;
+  }
+  .area-stat-label { font-size: 11px; color: var(--gray-400); letter-spacing: 0.06em; }
+
+  /* ─── GUARANTEED RENT ─── */
+  .guaranteed {
+    background: var(--white);
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+  }
+  .guaranteed-content {
+    background: var(--navy);
+    padding: 96px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .guaranteed-content .section-title { color: var(--white); }
+  .guaranteed-content .section-title em { color: var(--gold-light); }
+  .guaranteed-content .section-desc { color: rgba(255,255,255,0.55); max-width: 100%; }
+  .guaranteed-features { margin: 36px 0; }
+  .guaranteed-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .guaranteed-feature:first-child { border-top: 1px solid rgba(255,255,255,0.08); }
+  .feature-tick {
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .feature-tick svg { width: 12px; height: 12px; stroke: var(--gold); fill: none; }
+  .feature-text strong {
+    display: block;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    margin-bottom: 3px;
+  }
+  .feature-text span { font-size: 13px; color: rgba(255,255,255,0.45); font-weight: 300; }
+  .guaranteed-visual {
+    background: linear-gradient(135deg, #1a3a6e 0%, #0d2040 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .guaranteed-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.15) 0%, transparent 55%);
+  }
+  .rent-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 40px;
+    text-align: center;
+    width: 100%;
+    max-width: 320px;
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(4px);
+  }
+  .rent-card-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .rent-card-amount {
+    font-family: var(--font-display);
+    font-size: 52px;
+    color: var(--white);
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .rent-card-period { font-size: 13px; color: rgba(255,255,255,0.45); margin-bottom: 28px; }
+  .rent-card-divider { height: 1px; background: rgba(201,168,76,0.2); margin-bottom: 28px; }
+  .rent-card-perks { text-align: left; }
+  .rent-perk {
+    display: flex;
+    gap: 10px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 10px;
+  }
+  .rent-perk-dot { color: var(--gold); margin-top: 4px; font-size: 8px; flex-shrink: 0; }
+  .rent-card-cta { margin-top: 28px; width: 100%; text-align: center; }
+
+  /* ─── PROCESS ─── */
+  .process { background: var(--cream); }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 56px;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: calc(12.5% + 24px);
+    right: calc(12.5% + 24px);
+    height: 1px;
+    background: linear-gradient(to right, var(--gold-pale), var(--gold), var(--gold), var(--gold-pale));
+  }
+  .process-step { text-align: center; padding: 0 24px; }
+  .step-number-wrap {
+    width: 80px;
+    height: 80px;
+    border: 1px solid var(--gray-200);
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 28px;
+    position: relative;
+    transition: var(--transition);
+  }
+  .step-number-wrap:hover { border-color: var(--gold); background: var(--gold-pale); }
+  .step-number {
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--navy);
+    font-weight: 300;
+  }
+  .step-title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--navy);
+    font-weight: 400;
+    margin-bottom: 10px;
+  }
+  .step-desc {
+    font-size: 13px;
+    color: var(--gray-600);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials { background: var(--navy); padding: 96px 0; }
+  .testimonials .section-title { color: var(--white); }
+  .testimonials .section-eyebrow .section-eyebrow-line { background: var(--gold); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+  .testimonial-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 36px;
+    position: relative;
+    transition: var(--transition);
+  }
+  .testimonial-card:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(201,168,76,0.3);
+  }
+  .quote-mark {
+    font-family: var(--font-display);
+    font-size: 64px;
+    color: var(--gold);
+    line-height: 0.5;
+    margin-bottom: 16px;
+    opacity: 0.6;
+    font-weight: 300;
+  }
+  .testimonial-text {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.8;
+    font-weight: 300;
+    font-style: italic;
+    font-family: var(--font-display);
+    font-size: 17px;
+    margin-bottom: 24px;
+  }
+  .testimonial-stars { color: var(--gold); font-size: 13px; margin-bottom: 20px; letter-spacing: 3px; }
+  .testimonial-author { display: flex; align-items: center; gap: 14px; }
+  .author-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy-light), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+    flex-shrink: 0;
+  }
+  .author-name { font-size: 14px; color: var(--white); font-weight: 500; }
+  .author-role { font-size: 12px; color: rgba(255,255,255,0.4); letter-spacing: 0.06em; }
+
+  /* ─── CONTACT ─── */
+  .contact { background: var(--white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: start; }
+  .contact-info { padding-top: 8px; }
+  .contact-block { margin-bottom: 36px; }
+  .contact-block-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .contact-block-value {
+    font-family: var(--font-display);
+    font-size: 18px;
+    color: var(--navy);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+  .contact-block-value a { color: var(--navy); text-decoration: none; transition: var(--transition); }
+  .contact-block-value a:hover { color: var(--gold); }
+  .offices-list { margin-top: 16px; }
+  .office-item {
+    padding: 16px 0;
+    border-top: 1px solid var(--gray-200);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .office-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+  .office-name { font-size: 14px; font-weight: 500; color: var(--navy); }
+  .office-addr { font-size: 13px; color: var(--gray-600); font-weight: 300; }
+  .contact-form { background: var(--cream); padding: 48px; }
+  .form-title {
+    font-family: var(--font-display);
+    font-size: 26px;
+    color: var(--navy);
+    font-weight: 400;
+    margin-bottom: 28px;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 4px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gray-600);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    border: 1px solid var(--gray-200);
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--gray-800);
+    font-family: var(--font-body);
+    font-weight: 300;
+    background: var(--white);
+    outline: none;
+    transition: var(--transition);
+    resize: vertical;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group textarea { min-height: 110px; }
+  .form-submit { margin-top: 20px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.45);
+    padding: 72px 0 32px;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 56px;
+  }
+  .footer-brand .logo-name { font-size: 20px; }
+  .footer-brand-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.35);
+    margin-top: 16px;
+    font-weight: 300;
+  }
+  .footer-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.07);
+    margin-bottom: 28px;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+  }
+  .footer-col-title {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 10px; }
+  .footer-links a {
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 300;
+    transition: var(--transition);
+    letter-spacing: 0.02em;
+  }
+  .footer-links a:hover { color: var(--gold-light); }
+  .footer-regulatory {
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+    line-height: 1.7;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* ─── BANNER ─── */
+  .cta-banner {
+    background: var(--gold);
+    padding: 56px 0;
+    text-align: center;
+  }
+  .cta-banner h2 {
+    font-family: var(--font-display);
+    font-size: 36px;
+    color: var(--navy);
+    font-weight: 300;
+    margin-bottom: 8px;
+  }
+  .cta-banner p {
+    color: rgba(10,22,40,0.6);
+    font-size: 15px;
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+  .btn-navy {
+    background: var(--navy);
+    color: var(--white);
+    padding: 14px 36px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: var(--font-body);
+    display: inline-block;
+    margin: 0 8px;
+  }
+  .btn-navy:hover { background: var(--navy-light); }
+  .btn-navy-outline {
+    background: transparent;
+    color: var(--navy);
+    border: 1.5px solid var(--navy);
+    padding: 14px 36px;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: var(--font-body);
+    display: inline-block;
+    margin: 0 8px;
+  }
+  .btn-navy-outline:hover { background: rgba(10,22,40,0.08); }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+  .fade-in-delay-1 { transition-delay: 0.1s; }
+  .fade-in-delay-2 { transition-delay: 0.2s; }
+  .fade-in-delay-3 { transition-delay: 0.3s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1100px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 80px 32px 80px; }
+    .hero-search { position: static; margin: 0 32px; bottom: auto; }
+    .guaranteed { grid-template-columns: 1fr; }
+    .guaranteed-visual { display: none; }
+    .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .areas-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .process-steps { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+    .process-steps::before { display: none; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .search-fields { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
+    .form-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .section-header-row { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-links">
+      <a href="#about">About Us</a>
+      <a href="#contact">Careers</a>
+      <a href="#contact">News</a>
+    </div>
+    <div class="topbar-links">
+      <a href="tel:01582000000">📞 01582 000 000</a>
+      <a href="#contact">Sign In</a>
+    </div>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-mark"><div class="logo-diamond"></div></div>
+      <div class="logo-text">
+        <div class="logo-name">Peakline Estates</div>
+        <div class="logo-sub">Luton · Milton Keynes · Environs</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li class="dropdown">
+        <a href="property-sales.html">Buy ▾</a>
+        <div class="dropdown-menu">
+          <a href="property-sales.html">Properties for Sale</a>
+          <a href="property-sales.html">New Homes</a>
+          <a href="property-sales.html">Commercial</a>
+          <a href="property-sales.html">Land & Development</a>
+        </div>
+      </li>
+      <li class="dropdown">
+        <a href="lettings.html">Rent ▾</a>
+        <div class="dropdown-menu">
+          <a href="lettings.html">Properties to Let</a>
+          <a href="property-management.html">HMO Rooms</a>
+          <a href="lettings.html">Short Lets</a>
+          <a href="lettings.html">Student Lets</a>
+        </div>
+      </li>
+      <li class="dropdown">
+        <a href="property-management.html">Landlords ▾</a>
+        <div class="dropdown-menu">
+          <a href="property-sales.html">Property Sales</a>
+          <a href="lettings.html">Lettings</a>
+          <a href="property-management.html">Property Management</a>
+          <a href="guaranteed-rent.html">Guaranteed Rent</a>
+          <a href="property-management.html#hmo">HMO Management</a>
+          <a href="#contact">Landlord Advice</a>
+          <a href="#contact">Free Valuation</a>
+        </div>
+      </li>
+      <li class="dropdown">
+        <a href="#areas">Our Areas ▾</a>
+        <div class="dropdown-menu">
+          <a href="#areas">Luton</a>
+          <a href="#areas">Milton Keynes</a>
+          <a href="#areas">Dunstable</a>
+          <a href="#areas">Bedford</a>
+          <a href="#areas">Northampton</a>
+        </div>
+      </li>
+      <li><a href="guaranteed-rent.html" class="nav-gr">Guaranteed Rent</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact" class="nav-cta">Free Valuation</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>Trusted Estate Agents since 2024</span>
+    </div>
+    <h1>Your Property.<br><em>Our Expertise.</em><br>Your Peace<br>of Mind.</h1>
+    <p class="hero-desc">Specialist estate agents covering Luton, Milton Keynes and the surrounding areas. From sales and lettings to full property management and guaranteed rent.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn-primary">Explore Our Services</a>
+      <a href="#contact" class="btn-outline">Book a Valuation</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-value">500+</div>
+        <div class="hero-stat-label">Properties Managed</div>
+      </div>
+      <div>
+        <div class="hero-stat-value">2</div>
+        <div class="hero-stat-label">Key Locations</div>
+      </div>
+      <div>
+        <div class="hero-stat-value">98%</div>
+        <div class="hero-stat-label">Client Satisfaction</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-stack">
+      <!-- Decorative building illustration -->
+      <svg viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg" style="position:absolute;bottom:0;left:0;width:100%;height:85%">
+        <!-- Background buildings -->
+        <rect x="20" y="250" width="80" height="350" rx="2" fill="rgba(201,168,76,0.06)"/>
+        <rect x="510" y="300" width="70" height="300" rx="2" fill="rgba(201,168,76,0.06)"/>
+        <rect x="480" y="350" width="50" height="250" rx="2" fill="rgba(201,168,76,0.04)"/>
+        <!-- Windows bg buildings -->
+        <rect x="35" y="270" width="16" height="10" rx="1" fill="rgba(201,168,76,0.15)"/>
+        <rect x="60" y="270" width="16" height="10" rx="1" fill="rgba(201,168,76,0.08)"/>
+        <rect x="35" y="295" width="16" height="10" rx="1" fill="rgba(201,168,76,0.2)"/>
+        <rect x="60" y="295" width="16" height="10" rx="1" fill="rgba(201,168,76,0.12)"/>
+        <!-- Main hero building -->
+        <rect x="140" y="180" width="320" height="420" rx="3" fill="rgba(30,53,96,0.7)" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+        <!-- Building facade columns -->
+        <rect x="160" y="200" width="4" height="400" fill="rgba(201,168,76,0.08)"/>
+        <rect x="220" y="200" width="4" height="400" fill="rgba(201,168,76,0.08)"/>
+        <rect x="280" y="200" width="4" height="400" fill="rgba(201,168,76,0.08)"/>
+        <rect x="340" y="200" width="4" height="400" fill="rgba(201,168,76,0.08)"/>
+        <rect x="400" y="200" width="4" height="400" fill="rgba(201,168,76,0.08)"/>
+        <rect x="436" y="200" width="4" height="400" fill="rgba(201,168,76,0.08)"/>
+        <!-- Window rows -->
+        <g fill="rgba(201,168,76,0.18)">
+          <rect x="168" y="215" width="36" height="26" rx="1"/>
+          <rect x="228" y="215" width="36" height="26" rx="1"/>
+          <rect x="288" y="215" width="36" height="26" rx="1"/>
+          <rect x="348" y="215" width="36" height="26" rx="1"/>
+          <rect x="408" y="215" width="36" height="26" rx="1"/>
+          <rect x="168" y="258" width="36" height="26" rx="1"/>
+          <rect x="228" y="258" width="36" height="26" rx="1"/>
+          <rect x="288" y="258" width="36" height="26" rx="1"/>
+          <rect x="348" y="258" width="36" height="26" rx="1"/>
+          <rect x="408" y="258" width="36" height="26" rx="1"/>
+        </g>
+        <g fill="rgba(201,168,76,0.28)">
+          <rect x="168" y="300" width="36" height="26" rx="1"/>
+          <rect x="288" y="300" width="36" height="26" rx="1"/>
+          <rect x="408" y="300" width="36" height="26" rx="1"/>
+          <rect x="228" y="344" width="36" height="26" rx="1"/>
+          <rect x="348" y="344" width="36" height="26" rx="1"/>
+        </g>
+        <g fill="rgba(201,168,76,0.12)">
+          <rect x="228" y="300" width="36" height="26" rx="1"/>
+          <rect x="348" y="300" width="36" height="26" rx="1"/>
+          <rect x="168" y="344" width="36" height="26" rx="1"/>
+          <rect x="288" y="344" width="36" height="26" rx="1"/>
+          <rect x="408" y="344" width="36" height="26" rx="1"/>
+        </g>
+        <!-- Roofline detail -->
+        <rect x="130" y="170" width="340" height="16" rx="2" fill="rgba(201,168,76,0.2)"/>
+        <rect x="150" y="155" width="300" height="20" rx="2" fill="rgba(201,168,76,0.12)"/>
+        <!-- Ground floor entrance -->
+        <rect x="252" y="500" width="96" height="100" rx="2" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.3)" stroke-width="0.5"/>
+        <line x1="300" y1="500" x2="300" y2="600" stroke="rgba(201,168,76,0.3)" stroke-width="0.5"/>
+        <!-- Peakline brand on building -->
+        <rect x="210" y="460" width="180" height="28" rx="1" fill="rgba(201,168,76,0.12)"/>
+        <text x="300" y="478" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="rgba(201,168,76,0.7)" letter-spacing="3">PEAKLINE ESTATES</text>
+        <!-- Ground -->
+        <rect x="0" y="598" width="600" height="4" fill="rgba(201,168,76,0.15)"/>
+      </svg>
+    </div>
+    <!-- Search overlaid on hero -->
+    <div class="hero-search" style="position:absolute;bottom:0;left:0;right:0;margin:0;">
+      <div class="hero-search-tabs">
+        <button class="search-tab active" onclick="setTab(this)">For Sale</button>
+        <button class="search-tab" onclick="setTab(this)">To Let</button>
+        <button class="search-tab" onclick="setTab(this)">Property Management</button>
+        <button class="search-tab" onclick="setTab(this)">Guaranteed Rent</button>
+      </div>
+      <div class="search-fields">
+        <div class="search-field">
+          <label>Location</label>
+          <select>
+            <option>Luton, Bedfordshire</option>
+            <option>Milton Keynes</option>
+            <option>Dunstable</option>
+            <option>Bedford</option>
+            <option>Northampton</option>
+            <option>Harpenden</option>
+            <option>St Albans</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Property Type</label>
+          <select>
+            <option>Any Type</option>
+            <option>Detached House</option>
+            <option>Semi-Detached</option>
+            <option>Terraced House</option>
+            <option>Flat / Apartment</option>
+            <option>HMO</option>
+            <option>Commercial</option>
+          </select>
+        </div>
+        <button class="search-btn">Search</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-header-row">
+      <div>
+        <div class="section-eyebrow">
+          <div class="section-eyebrow-line"></div>
+          <span>What We Do</span>
+        </div>
+        <h2 class="section-title">Comprehensive Property<br><em>Services Under One Roof</em></h2>
+        <p class="section-desc">Whether you're buying, selling, renting or investing, our expert team provides tailored solutions for every property need across Luton, Milton Keynes and beyond.</p>
+      </div>
+      <a href="property-sales.html" class="btn-text">View All Services</a>
+    </div>
+    <div class="services-grid">
+      <!-- Property Sales -->
+      <a href="property-sales.html" class="service-card" style="text-decoration:none;display:block;cursor:pointer;">
+        <div class="service-number">01</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" stroke-width="1.5">
+            <path d="M6 20L24 6l18 14v22H30V30h-12v12H6V20z"/>
+            <path d="M20 42V30h8v12"/>
+          </svg>
+        </div>
+        <div class="service-name">Property Sales</div>
+        <p class="service-desc">Expert guidance from valuation to completion. We market your property across all major platforms and our extensive buyer database to achieve the best price.</p>
+        <span class="service-link">Sell with us</span>
+      </a>
+      <!-- Lettings -->
+      <a href="lettings.html" class="service-card" style="text-decoration:none;display:block;cursor:pointer;">
+        <div class="service-number">02</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" stroke-width="1.5">
+            <rect x="8" y="14" width="32" height="28" rx="2"/>
+            <path d="M16 14V10a8 8 0 0116 0v4"/>
+            <circle cx="24" cy="28" r="3"/>
+            <path d="M24 31v4"/>
+          </svg>
+        </div>
+        <div class="service-name">Lettings</div>
+        <p class="service-desc">Full tenant-find and let-only services. We reference and vet tenants rigorously, ensuring your property is occupied by quality, reliable residents.</p>
+        <span class="service-link">Let with us</span>
+      </a>
+      <!-- Property Management -->
+      <a href="property-management.html" class="service-card" style="text-decoration:none;display:block;cursor:pointer;">
+        <div class="service-number">03</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" stroke-width="1.5">
+            <circle cx="24" cy="24" r="16"/>
+            <path d="M24 16v8l5 5"/>
+            <path d="M14 8l-4-4M34 8l4-4M14 40l-4 4M34 40l4 4"/>
+          </svg>
+        </div>
+        <div class="service-name">Property Management</div>
+        <p class="service-desc">Fully managed single lets and HMOs. We handle maintenance, rent collection, inspections, compliance and all landlord responsibilities — completely hands-free.</p>
+        <span class="service-link">Manage my property</span>
+      </a>
+      <!-- Guaranteed Rent -->
+      <a href="guaranteed-rent.html" class="service-card" style="border-top:3px solid var(--gold);text-decoration:none;display:block;cursor:pointer;">
+        <div class="service-number" style="color:var(--gold-pale);">04</div>
+        <div style="display:inline-block;background:var(--gold);color:var(--navy);font-size:9px;letter-spacing:0.18em;text-transform:uppercase;padding:3px 10px;font-weight:600;margin-bottom:16px;">★ Most Popular</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" stroke-width="1.5">
+            <path d="M24 6l4.5 9 10 1.5L32 23l1.8 10L24 28.5 14.2 33 16 23 9.5 16.5 19.5 15z"/>
+          </svg>
+        </div>
+        <div class="service-name">Guaranteed Rent</div>
+        <p class="service-desc">Receive your rent every month — whether the property is occupied or not. No voids, no arrears, no stress. We take on all the risk so you don't have to.</p>
+        <span class="service-link">Get guaranteed rent</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY BAND -->
+<div class="why-band">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-item fade-in">
+        <div class="why-icon-wrap">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" stroke="none" fill="currentColor" class="gold-fill"/></svg>
+        </div>
+        <div class="why-value">500+</div>
+        <div class="why-label">Properties<br>Managed</div>
+        <div class="why-desc">Across Luton & MK</div>
+      </div>
+      <div class="why-item fade-in fade-in-delay-1">
+        <div class="why-icon-wrap">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" stroke="none" fill="currentColor"/></svg>
+        </div>
+        <div class="why-value">100%</div>
+        <div class="why-label">Rent Paid<br>On Time</div>
+        <div class="why-desc">Guaranteed rent scheme</div>
+      </div>
+      <div class="why-item fade-in fade-in-delay-2">
+        <div class="why-icon-wrap">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke="none" fill="currentColor"/></svg>
+        </div>
+        <div class="why-value">4.9★</div>
+        <div class="why-label">Client<br>Rating</div>
+        <div class="why-desc">Google reviews</div>
+      </div>
+      <div class="why-item fade-in fade-in-delay-3">
+        <div class="why-icon-wrap">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" stroke="none" fill="currentColor"/></svg>
+        </div>
+        <div class="why-value">ARLA</div>
+        <div class="why-label">Fully<br>Regulated</div>
+        <div class="why-desc">Propertymark member</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OUR AREAS -->
+<section class="areas" id="areas">
+  <div class="container">
+    <div class="section-header-row">
+      <div>
+        <div class="section-eyebrow">
+          <div class="section-eyebrow-line"></div>
+          <span>Coverage</span>
+        </div>
+        <h2 class="section-title">Our Areas of<br><em>Expertise</em></h2>
+        <p class="section-desc">Deeply rooted knowledge of the local property market across Luton, Milton Keynes and the surrounding commuter belt.</p>
+      </div>
+      <a href="#contact" class="btn-text">View All Areas</a>
+    </div>
+    <div class="areas-grid">
+      <!-- Luton -->
+      <div class="area-card">
+        <div class="area-visual">
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" style="background:linear-gradient(180deg,#0d1e38 0%,#1a3060 100%)">
+            <!-- Sky gradient effect -->
+            <defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0a1628"/><stop offset="100%" stop-color="#1e3560"/></linearGradient></defs>
+            <rect width="400" height="220" fill="url(#sky1)"/>
+            <!-- Stars -->
+            <circle cx="50" cy="30" r="1" fill="rgba(201,168,76,0.6)"/>
+            <circle cx="130" cy="15" r="0.8" fill="rgba(255,255,255,0.4)"/>
+            <circle cx="280" cy="25" r="1" fill="rgba(255,255,255,0.5)"/>
+            <circle cx="350" cy="40" r="0.8" fill="rgba(201,168,76,0.4)"/>
+            <!-- Airport control tower hint -->
+            <rect x="60" y="80" width="20" height="100" fill="rgba(30,53,96,0.9)" stroke="rgba(201,168,76,0.3)" stroke-width="0.5"/>
+            <rect x="50" y="75" width="40" height="15" rx="2" fill="rgba(201,168,76,0.2)"/>
+            <circle cx="70" cy="72" r="6" fill="none" stroke="rgba(201,168,76,0.4)" stroke-width="1"/>
+            <!-- Main buildings Luton -->
+            <rect x="100" y="60" width="60" height="160" fill="rgba(19,34,64,0.95)" stroke="rgba(201,168,76,0.15)" stroke-width="0.5"/>
+            <rect x="170" y="90" width="50" height="130" fill="rgba(25,45,80,0.9)"/>
+            <rect x="230" y="50" width="80" height="170" fill="rgba(19,34,64,0.95)" stroke="rgba(201,168,76,0.15)" stroke-width="0.5"/>
+            <rect x="320" y="100" width="55" height="120" fill="rgba(22,40,70,0.9)"/>
+            <!-- Windows lit -->
+            <g fill="rgba(201,168,76,0.35)">
+              <rect x="108" y="70" width="10" height="7" rx="0.5"/>
+              <rect x="126" y="70" width="10" height="7" rx="0.5"/>
+              <rect x="144" y="70" width="10" height="7" rx="0.5"/>
+              <rect x="108" y="85" width="10" height="7" rx="0.5"/>
+              <rect x="144" y="85" width="10" height="7" rx="0.5"/>
+              <rect x="238" y="62" width="12" height="8" rx="0.5"/>
+              <rect x="258" y="62" width="12" height="8" rx="0.5"/>
+              <rect x="278" y="62" width="12" height="8" rx="0.5"/>
+              <rect x="298" y="62" width="12" height="8" rx="0.5"/>
+              <rect x="238" y="78" width="12" height="8" rx="0.5"/>
+              <rect x="278" y="78" width="12" height="8" rx="0.5"/>
+              <rect x="328" y="110" width="10" height="7" rx="0.5"/>
+              <rect x="346" y="110" width="10" height="7" rx="0.5"/>
+            </g>
+            <!-- Ground -->
+            <rect x="0" y="215" width="400" height="5" fill="rgba(201,168,76,0.1)"/>
+            <!-- Luton label -->
+            <text x="200" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="rgba(201,168,76,0.5)" letter-spacing="5">LUTON</text>
+          </svg>
+          <div class="area-overlay"></div>
+          <div class="area-badge">Luton Airport Zone</div>
+        </div>
+        <div class="area-content">
+          <div class="area-region">Bedfordshire · LU1 – LU7</div>
+          <div class="area-name">Luton</div>
+          <p class="area-desc">A dynamic town with excellent transport links to London. Strong rental demand from airport workers, students and young professionals makes Luton a prime investment location.</p>
+          <div class="area-stats">
+            <div class="area-stat">
+              <div class="area-stat-value">£220k</div>
+              <div class="area-stat-label">Avg. Sale Price</div>
+            </div>
+            <div class="area-stat">
+              <div class="area-stat-value">£1,100</div>
+              <div class="area-stat-label">Avg. Monthly Rent</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Milton Keynes -->
+      <div class="area-card">
+        <div class="area-visual">
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d1e38"/><stop offset="100%" stop-color="#162848"/></linearGradient></defs>
+            <rect width="400" height="220" fill="url(#sky2)"/>
+            <circle cx="320" cy="35" r="1" fill="rgba(255,255,255,0.5)"/>
+            <circle cx="80" cy="20" r="0.8" fill="rgba(201,168,76,0.5)"/>
+            <!-- MK modern grid buildings -->
+            <rect x="30" y="100" width="55" height="120" fill="rgba(19,34,64,0.95)" stroke="rgba(201,168,76,0.12)" stroke-width="0.5"/>
+            <rect x="95" y="70" width="70" height="150" fill="rgba(15,28,55,0.98)" stroke="rgba(201,168,76,0.2)" stroke-width="0.5"/>
+            <rect x="175" y="55" width="50" height="165" fill="rgba(19,34,64,0.95)"/>
+            <rect x="235" y="80" width="65" height="140" fill="rgba(22,40,70,0.9)" stroke="rgba(201,168,76,0.12)" stroke-width="0.5"/>
+            <rect x="310" y="90" width="60" height="130" fill="rgba(19,34,64,0.95)"/>
+            <!-- Grid window pattern (MK style) -->
+            <g fill="rgba(201,168,76,0.2)" stroke="rgba(201,168,76,0.08)" stroke-width="0.3">
+              <rect x="100" y="78" width="14" height="9"/>
+              <rect x="120" y="78" width="14" height="9"/>
+              <rect x="140" y="78" width="14" height="9"/>
+              <rect x="100" y="94" width="14" height="9"/>
+              <rect x="120" y="94" width="14" height="9"/>
+              <rect x="140" y="94" width="14" height="9"/>
+              <rect x="100" y="110" width="14" height="9"/>
+              <rect x="120" y="110" width="14" height="9"/>
+              <rect x="140" y="110" width="14" height="9"/>
+            </g>
+            <g fill="rgba(201,168,76,0.35)">
+              <rect x="180" y="65" width="12" height="8" rx="0.5"/>
+              <rect x="198" y="65" width="12" height="8" rx="0.5"/>
+              <rect x="180" y="81" width="12" height="8" rx="0.5"/>
+              <rect x="180" y="97" width="12" height="8" rx="0.5"/>
+              <rect x="198" y="97" width="12" height="8" rx="0.5"/>
+            </g>
+            <g fill="rgba(201,168,76,0.18)">
+              <rect x="242" y="92" width="14" height="9" rx="0.5"/>
+              <rect x="262" y="92" width="14" height="9" rx="0.5"/>
+              <rect x="282" y="92" width="14" height="9" rx="0.5"/>
+              <rect x="242" y="108" width="14" height="9" rx="0.5"/>
+              <rect x="282" y="108" width="14" height="9" rx="0.5"/>
+              <rect x="317" y="100" width="12" height="8" rx="0.5"/>
+              <rect x="335" y="100" width="12" height="8" rx="0.5"/>
+              <rect x="355" y="100" width="12" height="8" rx="0.5"/>
+            </g>
+            <!-- MK road grid hint -->
+            <line x1="0" y1="210" x2="400" y2="210" stroke="rgba(201,168,76,0.1)" stroke-width="2"/>
+            <text x="200" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="rgba(201,168,76,0.4)" letter-spacing="5">MILTON KEYNES</text>
+          </svg>
+          <div class="area-overlay"></div>
+          <div class="area-badge">Expanding Market</div>
+        </div>
+        <div class="area-content">
+          <div class="area-region">Buckinghamshire · MK1 – MK19</div>
+          <div class="area-name">Milton Keynes</div>
+          <p class="area-desc">One of the UK's fastest-growing cities with modern infrastructure, diverse housing stock and a thriving business community. Exceptional opportunity for investors and homebuyers alike.</p>
+          <div class="area-stats">
+            <div class="area-stat">
+              <div class="area-stat-value">£310k</div>
+              <div class="area-stat-label">Avg. Sale Price</div>
+            </div>
+            <div class="area-stat">
+              <div class="area-stat-value">£1,350</div>
+              <div class="area-stat-label">Avg. Monthly Rent</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Environs -->
+      <div class="area-card">
+        <div class="area-visual">
+          <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0c1a30"/><stop offset="100%" stop-color="#1a3060"/></linearGradient></defs>
+            <rect width="400" height="220" fill="url(#sky3)"/>
+            <!-- Moon -->
+            <circle cx="340" cy="35" r="14" fill="rgba(201,168,76,0.08)"/>
+            <circle cx="346" cy="30" r="11" fill="rgba(10,22,40,0.9)"/>
+            <!-- Rolling countryside silhouette -->
+            <path d="M0 160 Q50 120 100 140 Q150 120 200 130 Q250 110 300 130 Q350 115 400 130 L400 220 L0 220Z" fill="rgba(14,28,52,0.7)"/>
+            <path d="M0 175 Q60 150 120 165 Q180 145 240 160 Q300 140 360 155 L400 148 L400 220 L0 220Z" fill="rgba(10,22,40,0.85)"/>
+            <!-- Village houses -->
+            <g fill="rgba(19,34,64,0.95)" stroke="rgba(201,168,76,0.2)" stroke-width="0.5">
+              <rect x="50" y="140" width="45" height="50"/>
+              <polygon points="50,140 95,140 72,118" fill="rgba(12,25,48,1)"/>
+              <rect x="110" y="148" width="38" height="42"/>
+              <polygon points="110,148 148,148 129,130" fill="rgba(12,25,48,1)"/>
+              <rect x="200" y="135" width="52" height="55"/>
+              <polygon points="200,135 252,135 226,112" fill="rgba(12,25,48,1)"/>
+              <rect x="270" y="142" width="42" height="48"/>
+              <polygon points="270,142 312,142 291,122" fill="rgba(12,25,48,1)"/>
+              <rect x="330" y="148" width="38" height="42"/>
+              <polygon points="330,148 368,148 349,130" fill="rgba(12,25,48,1)"/>
+            </g>
+            <!-- Lit windows -->
+            <g fill="rgba(201,168,76,0.45)">
+              <rect x="57" y="148" width="10" height="7" rx="0.5"/>
+              <rect x="75" y="148" width="10" height="7" rx="0.5"/>
+              <rect x="116" y="156" width="9" height="6" rx="0.5"/>
+              <rect x="130" y="156" width="9" height="6" rx="0.5"/>
+              <rect x="208" y="145" width="11" height="7" rx="0.5"/>
+              <rect x="228" y="145" width="11" height="7" rx="0.5"/>
+              <rect x="277" y="152" width="10" height="7" rx="0.5"/>
+              <rect x="293" y="152" width="10" height="7" rx="0.5"/>
+              <rect x="337" y="158" width="9" height="6" rx="0.5"/>
+            </g>
+            <text x="200" y="42" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="rgba(201,168,76,0.4)" letter-spacing="5">ENVIRONS</text>
+          </svg>
+          <div class="area-overlay"></div>
+          <div class="area-badge">Commuter Belt</div>
+        </div>
+        <div class="area-content">
+          <div class="area-region">Beds · Bucks · Northants</div>
+          <div class="area-name">The Environs</div>
+          <p class="area-desc">Dunstable, Bedford, Northampton, Harpenden and beyond. We cover the wider commuter belt, connecting buyers and landlords with exceptional opportunities throughout the region.</p>
+          <div class="area-stats">
+            <div class="area-stat">
+              <div class="area-stat-value">5+</div>
+              <div class="area-stat-label">Towns Covered</div>
+            </div>
+            <div class="area-stat">
+              <div class="area-stat-value">Local</div>
+              <div class="area-stat-label">Expert Knowledge</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEED RENT FEATURE -->
+<section class="guaranteed" id="guaranteed">
+  <div class="guaranteed-content">
+    <div class="section-eyebrow" style="margin-bottom:16px;">
+      <div class="section-eyebrow-line"></div>
+      <span>For Landlords</span>
+    </div>
+    <h2 class="section-title">Guaranteed Rent —<br><em>Every Month, No Exceptions</em></h2>
+    <p class="section-desc" style="margin-top:16px;">Our flagship scheme gives landlords complete financial certainty. We lease your property directly and pay you a fixed rent — occupied or vacant, no matter what.</p>
+    <div class="guaranteed-features">
+      <div class="guaranteed-feature">
+        <div class="feature-tick"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="feature-text">
+          <strong>Rent paid on the 1st of every month</strong>
+          <span>Regardless of whether the property is tenanted or vacant</span>
+        </div>
+      </div>
+      <div class="guaranteed-feature">
+        <div class="feature-tick"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="feature-text">
+          <strong>Zero void periods</strong>
+          <span>We cover the cost — you don't lose a single month's income</span>
+        </div>
+      </div>
+      <div class="guaranteed-feature">
+        <div class="feature-tick"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="feature-text">
+          <strong>Full property management included</strong>
+          <span>Maintenance, repairs, compliance and tenant relations all handled</span>
+        </div>
+      </div>
+      <div class="guaranteed-feature">
+        <div class="feature-tick"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="feature-text">
+          <strong>Property returned in original condition</strong>
+          <span>We maintain and return your asset in excellent condition</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <a href="guaranteed-rent.html" class="btn-primary">Get a Guaranteed Rent Quote</a>
+      <a href="guaranteed-rent.html" class="btn-outline" style="border-color:rgba(255,255,255,0.3)">Learn More</a>
+    </div>
+  </div>
+  <div class="guaranteed-visual">
+    <div class="rent-card">
+      <div class="rent-card-label">Guaranteed Monthly Income</div>
+      <div class="rent-card-amount">£1,250</div>
+      <div class="rent-card-period">per month · 3-year agreement</div>
+      <div class="rent-card-divider"></div>
+      <div class="rent-card-perks">
+        <div class="rent-perk"><span class="rent-perk-dot">◆</span><span>Paid on the 1st — always</span></div>
+        <div class="rent-perk"><span class="rent-perk-dot">◆</span><span>Zero management fees</span></div>
+        <div class="rent-perk"><span class="rent-perk-dot">◆</span><span>No legal or admin costs</span></div>
+        <div class="rent-perk"><span class="rent-perk-dot">◆</span><span>Fully managed end-to-end</span></div>
+        <div class="rent-perk"><span class="rent-perk-dot">◆</span><span>Property returned immaculate</span></div>
+      </div>
+      <div class="rent-card-cta">
+        <a href="guaranteed-rent.html" class="btn-primary" style="display:block;text-align:center;margin-top:0;">Start Today</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEED RENT PROMO BAND -->
+<div style="background:var(--gold-pale);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);padding:0;">
+  <div style="max-width:1280px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:48px;min-height:140px;">
+    <div style="display:flex;align-items:center;gap:40px;padding:36px 0;flex-wrap:wrap;">
+      <!-- Gold diamond icon -->
+      <div style="width:64px;height:64px;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <div style="width:24px;height:24px;background:var(--gold);transform:rotate(45deg);"></div>
+      </div>
+      <div>
+        <div style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:6px;">For Landlords · Most Popular Service</div>
+        <div style="font-family:var(--font-display);font-size:clamp(22px,2.5vw,30px);color:var(--navy);font-weight:400;line-height:1.15;">
+          Guaranteed Rent — <em style="font-style:italic;color:var(--gray-600);">Every Month. No Voids. No Stress.</em>
+        </div>
+        <div style="font-size:14px;color:var(--gray-600);margin-top:6px;font-weight:300;">
+          We pay your rent on the 1st — occupied or vacant. Zero management fees. Fully hands-free.
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;flex-shrink:0;flex-wrap:wrap;padding:36px 0;">
+      <a href="guaranteed-rent.html" style="background:var(--navy);color:var(--white);padding:14px 28px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;text-decoration:none;font-family:var(--font-body);white-space:nowrap;transition:background 0.3s;" onmouseover="this.style.background='var(--navy-light)'" onmouseout="this.style.background='var(--navy)'">Get a Free Quote</a>
+      <a href="guaranteed-rent.html" style="background:transparent;color:var(--navy);border:1.5px solid var(--navy);padding:14px 28px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:400;text-decoration:none;font-family:var(--font-body);white-space:nowrap;transition:opacity 0.3s;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">Learn More →</a>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="process">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:0;">
+      <div class="section-eyebrow" style="justify-content:center;">
+        <div class="section-eyebrow-line"></div>
+        <span>Our Process</span>
+        <div class="section-eyebrow-line"></div>
+      </div>
+      <h2 class="section-title" style="text-align:center;">Simple Steps to<br><em>Getting Started</em></h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step fade-in">
+        <div class="step-number-wrap"><div class="step-number">01</div></div>
+        <div class="step-title">Free Valuation</div>
+        <p class="step-desc">Book a no-obligation valuation with our local expert. We assess your property and the current market to give you an accurate, honest opinion of value.</p>
+      </div>
+      <div class="process-step fade-in fade-in-delay-1">
+        <div class="step-number-wrap"><div class="step-number">02</div></div>
+        <div class="step-title">Tailored Proposal</div>
+        <p class="step-desc">We present a bespoke marketing or management plan — from photography and listings to guaranteed rent options — tailored exactly to your goals.</p>
+      </div>
+      <div class="process-step fade-in fade-in-delay-2">
+        <div class="step-number-wrap"><div class="step-number">03</div></div>
+        <div class="step-title">We Get to Work</div>
+        <p class="step-desc">Your dedicated property consultant manages every step. We market, vet, negotiate and handle all the paperwork — you stay informed without the stress.</p>
+      </div>
+      <div class="process-step fade-in fade-in-delay-3">
+        <div class="step-number-wrap"><div class="step-number">04</div></div>
+        <div class="step-title">Ongoing Support</div>
+        <p class="step-desc">With full management, we remain your partner for the long term — handling maintenance, renewals, compliance and your peace of mind, indefinitely.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>What Our Clients Say</span>
+    </div>
+    <h2 class="section-title">Trusted by Landlords,<br>Buyers & Tenants</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">Peakline Estates has managed my two HMOs in Luton for over a year now. The guaranteed rent scheme has been transformative — I haven't had a single month of worry since signing up.</p>
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">MO</div>
+          <div>
+            <div class="author-name">Mohammed O.</div>
+            <div class="author-role">HMO Landlord · Luton</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">We sold our family home and bought our new property in Milton Keynes both through Peakline. The team were professional, communicative and got us well above our asking price.</p>
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">SC</div>
+          <div>
+            <div class="author-name">Sarah & Chris T.</div>
+            <div class="author-role">Vendors · Milton Keynes</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="quote-mark">"</div>
+        <p class="testimonial-text">As a first-time landlord I was nervous about the whole process. Peakline handled absolutely everything from tenant referencing to the tenancy agreement. Couldn't have asked for more.</p>
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">PB</div>
+          <div>
+            <div class="author-name">Patricia B.</div>
+            <div class="author-role">Landlord · Dunstable</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="container">
+    <h2>Ready to unlock your property's potential?</h2>
+    <p>Book a free, no-obligation valuation with a Peakline Estates expert today.</p>
+    <a href="#contact" class="btn-navy">Book a Free Valuation</a>
+    <a href="tel:01582000000" class="btn-navy-outline">Call 01582 000 000</a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-eyebrow">
+      <div class="section-eyebrow-line"></div>
+      <span>Get in Touch</span>
+    </div>
+    <h2 class="section-title" style="margin-bottom:56px;">Contact <em>Peakline Estates</em></h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-block">
+          <div class="contact-block-label">Call Us</div>
+          <div class="contact-block-value"><a href="tel:01582000000">01582 000 000</a><br><a href="tel:01908000000">01908 000 000</a></div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-block-label">Email</div>
+          <div class="contact-block-value"><a href="/cdn-cgi/l/email-protection#d8b1b6beb798a8bdb9b3b4b1b6bdbdabacb9acbdabf6bbb7f6adb3"><span class="__cf_email__" data-cfemail="f69f989099b68693979d9a9f989393858297829385d89599d8839d">[email&#160;protected]</span></a></div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-block-label">Opening Hours</div>
+          <div class="contact-block-value" style="font-size:15px;">
+            Mon – Fri: 9:00am – 6:00pm<br>
+            Saturday: 9:00am – 4:00pm<br>
+            Sunday: By appointment
+          </div>
+        </div>
+        <div class="offices-list">
+          <div class="office-item">
+            <div class="office-dot"></div>
+            <div>
+              <div class="office-name">Luton Office</div>
+              <div class="office-addr">123 George Street, Luton, LU1 2AB</div>
+            </div>
+          </div>
+          <div class="office-item">
+            <div class="office-dot"></div>
+            <div>
+              <div class="office-name">Milton Keynes Office</div>
+              <div class="office-addr">456 Silbury Boulevard, Milton Keynes, MK9 3EF</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-title">Send an Enquiry</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Smith">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="john@email.com">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="07700 000 000">
+          </div>
+          <div class="form-group full">
+            <label>Enquiry Type</label>
+            <select>
+              <option>Book a Free Valuation</option>
+              <option>Property Sales Enquiry</option>
+              <option>Lettings Enquiry</option>
+              <option>Property Management</option>
+              <option>Guaranteed Rent Scheme</option>
+              <option>HMO Management</option>
+              <option>General Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label>Your Message</label>
+            <textarea placeholder="Tell us about your property or requirement..."></textarea>
+          </div>
+          <div class="form-group full form-submit">
+            <button class="btn-primary" style="width:100%;padding:16px;font-size:12px;cursor:pointer;">Send Enquiry</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM SERVICE CARDS -->
+<section style="background:var(--gray-100);padding:80px 0;">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:56px;">
+      <div class="section-eyebrow" style="justify-content:center;">
+        <div class="section-eyebrow-line"></div>
+        <span>Explore Our Services</span>
+        <div class="section-eyebrow-line"></div>
+      </div>
+      <h2 class="section-title" style="text-align:center;margin-top:8px;">Everything Your Property <em>Needs</em></h2>
+      <p style="color:var(--gray-600);font-size:15px;font-weight:300;margin-top:12px;max-width:560px;margin-left:auto;margin-right:auto;">Click any service below to learn more and get in touch with our specialist team.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;">
+
+      <!-- Property Sales card -->
+      <a href="property-sales.html" style="text-decoration:none;display:block;background:var(--white);border:1px solid var(--gray-200);padding:36px 28px;transition:all 0.3s ease;position:relative;overflow:hidden;" onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 40px rgba(10,22,40,0.1)'" onmouseout="this.style.borderColor='var(--gray-200)';this.style.transform='none';this.style.boxShadow='none'">
+        <div style="width:52px;height:52px;background:var(--navy);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="var(--gold)" fill="none" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <div style="font-family:var(--font-display);font-size:22px;color:var(--navy);font-weight:400;margin-bottom:10px;">Property Sales</div>
+        <p style="font-size:13.5px;color:var(--gray-600);line-height:1.7;font-weight:300;margin-bottom:20px;">Expert valuations, professional marketing and relentless negotiation to achieve the best price for your property.</p>
+        <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);font-weight:500;">Sell with us →</div>
+      </a>
+
+      <!-- Lettings card -->
+      <a href="lettings.html" style="text-decoration:none;display:block;background:var(--white);border:1px solid var(--gray-200);padding:36px 28px;transition:all 0.3s ease;position:relative;overflow:hidden;" onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 40px rgba(10,22,40,0.1)'" onmouseout="this.style.borderColor='var(--gray-200)';this.style.transform='none';this.style.boxShadow='none'">
+        <div style="width:52px;height:52px;background:var(--navy);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="var(--gold)" fill="none" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <div style="font-family:var(--font-display);font-size:22px;color:var(--navy);font-weight:400;margin-bottom:10px;">Lettings</div>
+        <p style="font-size:13.5px;color:var(--gray-600);line-height:1.7;font-weight:300;margin-bottom:20px;">Tenant-find, let-only and rent collection services. Quality tenants, rigorously vetted — placed quickly and professionally.</p>
+        <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);font-weight:500;">Let your property →</div>
+      </a>
+
+      <!-- Property Management card -->
+      <a href="property-management.html" style="text-decoration:none;display:block;background:var(--white);border:1px solid var(--gray-200);padding:36px 28px;transition:all 0.3s ease;position:relative;overflow:hidden;" onmouseover="this.style.borderColor='var(--gold)';this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 40px rgba(10,22,40,0.1)'" onmouseout="this.style.borderColor='var(--gray-200)';this.style.transform='none';this.style.boxShadow='none'">
+        <div style="width:52px;height:52px;background:var(--navy);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="var(--gold)" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div style="font-family:var(--font-display);font-size:22px;color:var(--navy);font-weight:400;margin-bottom:10px;">Property Management</div>
+        <p style="font-size:13.5px;color:var(--gray-600);line-height:1.7;font-weight:300;margin-bottom:20px;">Full management for single lets and HMOs — maintenance, compliance, inspections and rent collection. Completely hands-free.</p>
+        <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);font-weight:500;">Manage my property →</div>
+      </a>
+
+      <!-- Guaranteed Rent card -->
+      <a href="guaranteed-rent.html" style="text-decoration:none;display:block;background:var(--navy);border:1px solid var(--navy);padding:36px 28px;transition:all 0.3s ease;position:relative;overflow:hidden;" onmouseover="this.style.background='var(--navy-light)';this.style.transform='translateY(-4px)';this.style.boxShadow='0 16px 40px rgba(10,22,40,0.2)'" onmouseout="this.style.background='var(--navy)';this.style.transform='none';this.style.boxShadow='none'">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold);"></div>
+        <div style="background:var(--gold);color:var(--navy);font-size:9px;letter-spacing:0.18em;text-transform:uppercase;padding:3px 10px;font-weight:600;display:inline-block;margin-bottom:14px;">★ Most Popular</div>
+        <div style="width:52px;height:52px;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="var(--gold)" fill="none" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div style="font-family:var(--font-display);font-size:22px;color:var(--white);font-weight:400;margin-bottom:10px;">Guaranteed Rent</div>
+        <p style="font-size:13.5px;color:rgba(255,255,255,0.55);line-height:1.7;font-weight:300;margin-bottom:20px;">Rent paid on the 1st, every month — occupied or vacant. No voids. No arrears. No fees. No stress. Just reliable income.</p>
+        <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);font-weight:500;">Get a free quote →</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="about">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" style="margin-bottom:0;">
+          <div class="logo-mark"><div class="logo-diamond"></div></div>
+          <div class="logo-text">
+            <div class="logo-name">Peakline Estates</div>
+            <div class="logo-sub">Est. 2024</div>
+          </div>
+        </a>
+        <p class="footer-brand-desc">Specialist estate agents serving Luton, Milton Keynes and the surrounding areas. Property sales, lettings, management and guaranteed rent — all under one roof.</p>
+        <div class="footer-regulatory">
+          Member of Propertymark · ARLA Licensed<br>
+          Client Money Protection Scheme Member<br>
+          Registered in England & Wales
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="property-sales.html">Property Sales</a></li>
+          <li><a href="lettings.html">Residential Lettings</a></li>
+          <li><a href="property-management.html">Single Let Management</a></li>
+          <li><a href="property-management.html">HMO Management</a></li>
+          <li><a href="guaranteed-rent.html">Guaranteed Rent</a></li>
+          <li><a href="#contact">Free Valuation</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Our Areas</div>
+        <ul class="footer-links">
+          <li><a href="#areas">Luton</a></li>
+          <li><a href="#areas">Milton Keynes</a></li>
+          <li><a href="#areas">Dunstable</a></li>
+          <li><a href="#areas">Bedford</a></li>
+          <li><a href="#areas">Northampton</a></li>
+          <li><a href="#areas">Harpenden</a></li>
+          <li><a href="#areas">St Albans</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#about">Meet the Team</a></li>
+          <li><a href="#about">News & Insights</a></li>
+          <li><a href="property-management.html">Landlord Guides</a></li>
+          <li><a href="lettings.html">Tenant Guides</a></li>
+          <li><a href="#contact">Careers</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+        <div style="margin-top:28px;">
+          <div class="footer-col-title">Follow Us</div>
+          <ul class="footer-links">
+            <li><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <span>© 2024 Peakline Estates Ltd. All rights reserved.</span>
+      <div style="display:flex;gap:24px;">
+        <a href="#contact" style="color:rgba(255,255,255,0.25);text-decoration:none;font-size:12px;transition:color 0.2s;" onmouseover="this.style.color='rgba(201,168,76,0.7)'" onmouseout="this.style.color='rgba(255,255,255,0.25)'">Privacy Policy</a>
+        <a href="#contact" style="color:rgba(255,255,255,0.25);text-decoration:none;font-size:12px;transition:color 0.2s;" onmouseover="this.style.color='rgba(201,168,76,0.7)'" onmouseout="this.style.color='rgba(255,255,255,0.25)'">Terms of Use</a>
+        <a href="#contact" style="color:rgba(255,255,255,0.25);text-decoration:none;font-size:12px;transition:color 0.2s;" onmouseover="this.style.color='rgba(201,168,76,0.7)'" onmouseout="this.style.color='rgba(255,255,255,0.25)'">Cookie Policy</a>
+        <a href="#contact" style="color:rgba(255,255,255,0.25);text-decoration:none;font-size:12px;transition:color 0.2s;" onmouseover="this.style.color='rgba(201,168,76,0.7)'" onmouseout="this.style.color='rgba(255,255,255,0.25)'">Complaints</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Search tab switcher
+  function setTab(el) {
+    document.querySelectorAll('.search-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Nav shadow on scroll
+  const nav = document.querySel
